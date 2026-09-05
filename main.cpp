@@ -1,3 +1,4 @@
+#include <cstdio>
 #include <iostream>
 #include <fstream>
 #include <ios>
@@ -17,30 +18,58 @@ using std::isalpha;
 using std::isspace;
 using std::tolower;
 using std::cout;
-using std::endl;
 using std::cin;
 using std::getline;
 using std::cerr;
 
-class Client;
-class Spouse;
+class Client{
+public:
+    string title;
+    string firstName;
+    string middleName;
+    string lastName;
+    string gender;
+    int age;
+    string dateOfBirth;
+    string idNumber;
+    string phoneNumber;
+    string emailAddress;
+    string maritalStatus;
+    string spouseFirstName;
+    string spouseLastName;
+    string spousePhoneNumber;
+    string occupation;
+    string nationality;
+    string houseNumber;
+    string streetName;
+    string town;
+    string city;
+    string postalCode;
+    string province;
+    string cardNumber;
+    string accountNumber;
+    string cvvNumber;
+    string pinNumber;
+};
 // Prototype of functions
 void createClientDatabaseFile();
+void allocateCard(Client& client);
 void saveClientDetails(const Client& client);
-void saveSpouseDetails(const Spouse& spouse);
-void viewClientDetails();
-void addSpouseDetails();
+//void viewClientDetails(Client& client);
+void collectClientDetails();
 void openSavingsAccount();
 void openSaveLiteAccount();
+void openStudentAccount();
+void studentAccount();
 void savingsAccount();
 void saveLiteAccount();
 void personalAccounts();
-void businessAccounts();
-void showAccounts();
-void searchDatabase();
+//void businessAccounts(Client& client);
+//void showAccounts();
+//void searchDatabase();
 void updateClientDetails();
 void allocateCard();
-void deleteClientDetails();
+//void deleteClientDetails(Client& client);
 // The first letter of a string is capitalised
 string capitaliseFirstLetter(const string& input) {
     if (input.empty()) {
@@ -59,50 +88,6 @@ string capitaliseFirstLetter(const string& input) {
 #define YELLOW "\x1b[33m"
 #define BLUE "\x1b[34m"
 #define RESET "\x1b[0m"
-class Client {
-public:
-    string title;
-    string firstName;
-    string middleName;
-    string lastName;
-    string gender;
-    int age;
-    string dateOfBirth;
-    string idNumber;
-    string phoneNumber;
-    string emailAddress;
-    string maritalStatus;
-    string occupation;
-    string nationality;
-    string houseNumber;
-    string streetName;
-    string town;
-    string city;
-    string postalCode;
-    string province;
-};
-class Spouse {
-public :
-    string spouseTitle;
-    string spouseFirstName;
-    string spouseMiddleName;
-    string spouseLastName;  
-    string spouseGender;
-    int spouseAge;
-    string spouseDateOfBirth;
-    string spouseIdNumber;
-    string spousePhoneNumber;
-    string spouseEmailAddress;
-    string spouseMaritalStatus;
-    string spouseOccupation;
-    string spouseNationality;
-    string spouseHouseNumber;
-    string spouseStreetName;
-    string spouseTown;
-    string spouseCity;
-    string spousePostalCode;
-    string spouseProvince;  
-};
 // Helper functions
 bool isValidTitle(const string& title) {
     if (title != "Mr" && title != "Ms" && title != "Miss" && title != "Mrs" && title != "Dr" && title != "Prof") {
@@ -125,8 +110,10 @@ bool isValidGender(const string& gender) {
     return true;
 }
 bool isValidAge(int age) {
-    if (age < 0 || age > 150) {
+    if (cin.fail() ||age < 0 || age > 150) {
         return false;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
     return true;
 }
@@ -172,50 +159,60 @@ bool isValidPostalCode(const string& postalCode) {
     }
     return true;
 }
-
-// Function to create a client database file if it doesn't exist
-void createClientDatabaseFile() {
-    fstream file("users.txt", ios::in);
-    if (!file) {
-        cout << "Client database file not found. Creating new file.\n";
-        ofstream outFile("users.txt");
-        if (!outFile) {
-            cerr << "Error creating file.\n";
-            return;
-        }
-        outFile.close();
-        cout << "Client database file created successfully.\n";
-    } else {
-        cout << "Client database file found.\n";
-        file.close();
+bool isValidCardNumber(const string& cardNumber) {
+    if (cardNumber.length() != 16 || cardNumber.find_first_not_of("0123456789") != string::npos) {
+        return false;
     }
+    return true;
 }
-// Function to save spouse details to the database
-void saveSpouseDetails(const Spouse& spouse) {
-    fstream userFile("users.txt", ios::app);
-    if (!userFile.is_open()) {
-        cerr << "Error opening user file.\n";
+bool isValidAccountNumber(const string& accountNumber) {
+    if (accountNumber.length() != 10 || accountNumber.find_first_not_of("0123456789") != string::npos) {
+        return false;
     }
-    userFile << "Spouse Title: " << spouse.spouseTitle << "\n";
-    userFile << "Spouse First Name: " << spouse.spouseFirstName << "\n";
-    userFile << "Spouse Middle Name: " << spouse.spouseMiddleName << "\n";
-    userFile << "Spouse Last Name: " << spouse.spouseLastName << "\n";
-    userFile << "Spouse Gender: " << spouse.spouseGender << "\n";
-    userFile << "Spouse Age: " << spouse.spouseAge << "\n";
-    userFile << "Spouse Date of Birth: " << spouse.spouseDateOfBirth << "\n";
-    userFile << "Spouse ID Number: " << spouse.spouseIdNumber << "\n";
-    userFile << "Spouse Phone Number: " << spouse.spousePhoneNumber << "\n";
-    userFile << "Spouse Email Address: " << spouse.spouseEmailAddress << "\n";
-    userFile << "Spouse Marital Status: " << spouse.spouseMaritalStatus << "\n";
-    userFile << "Spouse Occupation: " << spouse.spouseOccupation << "\n";
-    userFile << "Spouse Nationality: " << spouse.spouseNationality << "\n";
-    userFile << "Spouse House Number: " << spouse.spouseHouseNumber << "\n";
-    userFile << "Spouse Street Name: " << spouse.spouseStreetName << "\n";
-    userFile << "Spouse Town: " << spouse.spouseTown << "\n";
-    userFile << "Spouse City: " << spouse.spouseCity << "\n";
-    userFile << "Spouse Postal Code: " << spouse.spousePostalCode << "\n";
-    userFile << "Spouse Province: " << spouse.spouseProvince << "\n";
-    userFile.close();
+    return true;
+}
+bool isValidCVVNumber(const string& cvvNumber) {
+    if (cvvNumber.length() != 3 || cvvNumber.find_first_not_of("0123456789") != string::npos) {
+        return false;
+    }
+    return true;
+}
+bool isValidPinNumber(const string& pinNumber) {
+    if (pinNumber.length() != 4 || pinNumber.find_first_not_of("0123456789") != string::npos) {
+        return false;
+    }
+    return true;
+}
+// Function to allocate a card to the client
+void allocateCard(Client& client) {
+    cout << "Creating a card for the client...\n";
+    // The client is allocated a unique 16 digit card number, a 10 digit account number and three digit CVV number. The client is also allocated a 5 digit pin number. The card is then printed to the console and saved to the database.
+    string cardNumber = "1234567890123456";
+    string accountNumber = "1234567890";
+    string cvvNumber = "123";
+    string pinNumber = "1234";
+    client.cardNumber = cardNumber;
+    client.accountNumber = accountNumber;
+    client.cvvNumber = cvvNumber;
+    client.pinNumber = pinNumber;
+    cout << "Card Number: " << cardNumber << "\n";
+    cout << "Account Number: " << accountNumber << "\n";
+    cout << "CVV Number: " << cvvNumber << "\n";
+    cout << "Pin Number: " << pinNumber << "\n";
+    cout << "Card created successfully.\n";
+    cout << "-----------------------------------------\n";
+    // The card is saved to the database
+    ofstream cardFile("cards.txt", ios::app);
+    if (!cardFile.is_open()) {
+        cerr << "Error opening card file.\n";
+        return;
+    }
+    cardFile << "Card Number: " << cardNumber << "\n";
+    cardFile << "Account Number: " << accountNumber << "\n";
+    cardFile << "CVV Number: " << cvvNumber << "\n";
+    cardFile << "Pin Number: " << pinNumber << "\n";
+    cardFile.close();
+
 }
 // Function to save client details to the database
 void saveClientDetails(const Client& client) {
@@ -235,6 +232,11 @@ void saveClientDetails(const Client& client) {
     userFile << "Phone Number: " << client.phoneNumber << "\n";
     userFile << "Email Address: " << client.emailAddress << "\n";
     userFile << "Marital Status: " << client.maritalStatus << "\n";
+    if (client.maritalStatus == "Married") {
+        userFile << "Spouse First Name: " << client.spouseFirstName << "\n";
+        userFile << "Spouse Last Name: " << client.spouseLastName << "\n";
+        userFile << "Spouse Phone Number: " << client.spousePhoneNumber << "\n";
+    }
     userFile << "Occupation: " << client.occupation << "\n";
     userFile << "Nationality: " << client.nationality << "\n";
     userFile << "House Number: " << client.houseNumber << "\n";
@@ -243,891 +245,346 @@ void saveClientDetails(const Client& client) {
     userFile << "City: " << client.city << "\n";
     userFile << "Postal Code: " << client.postalCode << "\n";
     userFile << "Province: " << client.province << "\n";
-    userFile << "----------------------------------------\n";
+    userFile << "Card Number: " << client.cardNumber << "\n";
+    userFile << "Account Number: " << client.accountNumber << "\n";
+    userFile << "CVV Number: " << client.cvvNumber << "\n";
+    userFile << "Pin Number: " << client.pinNumber << "\n";
+    userFile << "-----------------------------------------\n";
     userFile.close();
 }
-// Function to add spouse details to the database
-void addSpouseDetails() {
-    cout << "Enter spouse details\n";
-    cout << "Title (Mr, Ms, Mrs, Miss, Dr, Prof): ";
-    string spouseTitle;
-    getline(cin, spouseTitle);
-    spouseTitle = capitaliseFirstLetter(spouseTitle);
-    while (!isValidTitle(spouseTitle)) {
-        cerr << "Invalid input. Please enter a valid title (Mr, Ms, Mrs, Miss, Dr, Prof)\n";
-        cout << "Title: ";
-        getline(cin, spouseTitle);
-        spouseTitle = capitaliseFirstLetter(spouseTitle);
-    }
-    // The user is prompted to input their first name, this cannot be left empty
-    cout << "First name: ";
-    string spouseFirstName;
-    getline(cin, spouseFirstName);
-    spouseFirstName = capitaliseFirstLetter(spouseFirstName);
-    while (!isValidString(spouseFirstName)) {
-        cerr << "Invalid input. Please enter a valid name\n";
-        cout << "First name: ";
-        getline(cin, spouseFirstName);
-        spouseFirstName = capitaliseFirstLetter(spouseFirstName);
-    }
-    cout << "Middle name (optional): ";
-    string spouseMiddleName;
-    getline(cin, spouseMiddleName);
-    spouseMiddleName = capitaliseFirstLetter(spouseMiddleName);
-    while (!isValidString(spouseMiddleName)) {
-        if (spouseMiddleName.empty()) {
-            break; // allow empty middle name
+// Function to create a client database file if it doesn't exist
+void createClientDatabaseFile() {
+    fstream file("users.txt", ios::in);
+    if (!file) {
+        cout << "Client database file not found. Creating new file.\n";
+        ofstream outFile("users.txt");
+        if (!outFile) {
+            cerr << "Error creating file.\n";
+            return;
         }
-        cerr << "Invalid input. Please enter a valid name\n";
-        cout << "Middle name: ";
-        getline(cin, spouseMiddleName);
-        spouseMiddleName = capitaliseFirstLetter(spouseMiddleName);
-    }
-    cout << "Last name: ";
-    string spouseLastName;
-    getline(cin, spouseLastName);
-    spouseLastName = capitaliseFirstLetter(spouseLastName);
-    while (!isValidString(spouseLastName)) {
-        cerr << "Invalid input. Please enter a valid name\n";
-        cout << "Last name: ";
-        getline(cin, spouseLastName);
-        spouseLastName = capitaliseFirstLetter(spouseLastName);
-    }
-    cout << "Gender (Male, Female, Other): ";
-    string spouseGender;
-    getline(cin, spouseGender);
-    spouseGender = capitaliseFirstLetter(spouseGender);
-    while (!isValidGender(spouseGender)) {
-        cerr << "Invalid input. Please enter a valid gender (Male, Female, Other)\n";
-        cout << "Gender: ";
-        getline(cin, spouseGender);
-        spouseGender = capitaliseFirstLetter(spouseGender);
-    }
-    cout << "Age: ";
-    int spouseAge;
-    cin >> spouseAge;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || !isValidAge(spouseAge)) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input. Please enter a valid age\n";
-        cout << "Age: ";
-        cin >> spouseAge;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cout << "Date of Birth (dd/mm/yyyy): ";
-    string spouseDateOfBirth;
-    getline(cin, spouseDateOfBirth);
-    while (!isValidDateOfBirth(spouseDateOfBirth)) {
-        cerr << "Invalid input. Please enter a valid date of birth (dd/mm/yyyy)\n";
-        cout << "Date of Birth: ";
-        getline(cin, spouseDateOfBirth);
-    }
-    cout << "ID Number: ";
-    string spouseIDNumber;
-    getline(cin, spouseIDNumber);
-    while (!isValidIdNumber(spouseIDNumber)) {
-        cerr << "Invalid input. Please enter a valid ID number\n";
-        cout << "ID Number: ";
-        getline(cin, spouseIDNumber);
-    }
-    cout << "Phone Number: ";
-    string spousePhoneNumber;
-    getline(cin, spousePhoneNumber);
-    while (!isValidPhoneNumber(spousePhoneNumber)) {
-        if (spousePhoneNumber.empty()){
-            break; // allow empty phone number
-        }
-        cerr << "Invalid input. Please enter a valid phone number\n";
-        cout << "Phone Number: ";
-        getline(cin, spousePhoneNumber);
-    }
-    cout << "Email: ";
-    string spouseEmailAddress;
-    getline(cin, spouseEmailAddress);
-    while (!isValidEmailAddress(spouseEmailAddress)) {
-        if (spouseEmailAddress.empty()) {
-            break; // allow empty email address
-        }
-        cerr << "Invalid input. Please enter a valid email address\n";
-        cout << "Email: ";
-        getline(cin, spouseEmailAddress);
-    }
-    cout << "Marital Status: ";
-    string spouseMaritalStatus;
-    getline(cin, spouseMaritalStatus);
-    spouseMaritalStatus = capitaliseFirstLetter(spouseMaritalStatus);
-    while (!isValidMaritalStatus(spouseMaritalStatus)) {
-        cerr << "Invalid input. Please enter a valid marital status\n";
-        cout << "Marital Status: ";
-        getline(cin, spouseMaritalStatus);
-        spouseMaritalStatus = capitaliseFirstLetter(spouseMaritalStatus);
-    }
-    cout << "Occupation: ";
-    string spouseOccupation;
-    getline(cin, spouseOccupation);
-    spouseOccupation = capitaliseFirstLetter(spouseOccupation);
-    while (!isValidString(spouseOccupation)) {
-        cerr << "Invalid input. Please enter a valid occupation\n";
-        cout << "Occupation: ";
-        getline(cin, spouseOccupation);
-        spouseOccupation = capitaliseFirstLetter(spouseOccupation);
-    }
-    cout << "Nationality: ";
-    string spouseNationality;
-    getline(cin, spouseNationality);
-    spouseNationality = capitaliseFirstLetter(spouseNationality);
-    while (!isValidString(spouseNationality)) {
-        cerr << "Invalid input. Please enter a valid nationality\n";
-        cout << "Nationality: ";
-        getline(cin, spouseNationality);
-        spouseNationality = capitaliseFirstLetter(spouseNationality);
-    }
-    cout << "House Number: ";
-    string spouseHouseNumber;
-    getline(cin, spouseHouseNumber);
-    while (spouseHouseNumber.empty()) {
-        cerr << "Invalid input. Please enter a valid house number\n";
-        cout << "House Number: ";
-        getline(cin, spouseHouseNumber);
-    }
-    cout << "Street Name";
-    string spouseStreetName;
-    getline(cin, spouseStreetName);
-    spouseStreetName = capitaliseFirstLetter(spouseStreetName);
-    while (spouseStreetName.empty()) {
-        cerr << "Invalid input. Please enter a valid street name\n";
-        cout << "Street Name: ";
-        getline(cin, spouseStreetName);
-        spouseStreetName = capitaliseFirstLetter(spouseStreetName);
-    }
-    cout << "Town: ";
-    string spouseTown;
-    getline(cin, spouseTown);
-    spouseTown = capitaliseFirstLetter(spouseTown);
-    while (!isValidString(spouseTown)) {
-        cerr << "Invalid input. Please enter a valid town\n";
-        cout << "Town: ";
-        getline(cin, spouseTown);
-        spouseTown = capitaliseFirstLetter(spouseTown);
-    }
-    cout << "City: ";
-    string spouseCity;
-    getline(cin, spouseCity);
-    spouseCity = capitaliseFirstLetter(spouseCity);
-    while (!isValidString(spouseCity)) {
-        cerr << "Invalid input. Please enter a valid city\n";
-        cout << "City: ";
-        getline(cin, spouseCity);
-        spouseCity = capitaliseFirstLetter(spouseCity);
-    }
-    cout << "Postal Code: ";
-    string spousePostalCode;
-    getline(cin, spousePostalCode);
-    while (!isValidPostalCode(spousePostalCode)) {
-        cerr << "Invalid input. Please enter a valid postal code\n";
-        cout << "Postal Code: ";
-        getline(cin, spousePostalCode);
-    }
-    cout << "Province: ";
-    string spouseProvince;
-    getline(cin, spouseProvince);
-    spouseProvince = capitaliseFirstLetter(spouseProvince);
-    while (!isValidProvince(spouseProvince)) {
-        cerr << "Invalid input. Please enter a valid province\n";
-        cout << "Province: ";
-        getline(cin, spouseProvince);
-        spouseProvince = capitaliseFirstLetter(spouseProvince);
-    }
-    saveSpouseDetails(Spouse{
-        spouseTitle,
-        spouseFirstName,
-        spouseMiddleName,
-        spouseLastName,
-        spouseGender,
-        spouseAge,
-        spouseDateOfBirth,
-        spouseIDNumber,
-        spousePhoneNumber,
-        spouseEmailAddress,
-        spouseMaritalStatus,
-        spouseOccupation,
-        spouseNationality,
-        spouseHouseNumber,
-        spouseStreetName,
-        spouseTown,
-        spouseCity,
-        spousePostalCode,
-        spouseProvince
-    });
-}
-
-// Function to open a student account
-void openStudentAccount() {
-    cout << "Opening a Student Account\n";
-    cout << "Title: ";
-    string title;
-    getline(cin, title);
-    title = capitaliseFirstLetter(title);
-    while (!isValidTitle(title)) {
-        cerr << "Invalid input. Please enter a valid title (Mr, Ms, Mrs, Miss, Dr, Prof)\n";
-        cout << "Title: ";
-        getline(cin, title);
-        title = capitaliseFirstLetter(title);
-    }
-    cout << "First name: ";
-    string firstName;
-    getline(cin, firstName);
-    firstName = capitaliseFirstLetter(firstName);
-    while (!isValidString(firstName)) {
-        cerr << "Invalid input. Please enter a valid name\n";
-        cout << "First name: ";
-        getline(cin, firstName);
-        firstName = capitaliseFirstLetter(firstName);
-    }
-    cout << "Middle name: ";
-    string middleName;
-    getline(cin, middleName);
-    middleName = capitaliseFirstLetter(middleName);
-    while (!isValidString(middleName)) {
-        if (middleName.empty()) {
-            break; // allow blank middle name
-        } 
-        cerr << "Invalid input. Please enter a valid name\n";
-        cout << "Middle name: ";
-        getline(cin, middleName);
-        middleName = capitaliseFirstLetter(middleName);
-    }
-    cout << "Last name: ";
-    string lastName;
-    getline(cin, lastName);
-    lastName = capitaliseFirstLetter(lastName);
-    while (!isValidString(lastName)) {
-        cerr << "Invalid input. Please enter a valid name\n";
-        cout << "Last name: ";
-        getline(cin, lastName);
-        lastName = capitaliseFirstLetter(lastName);
-    }
-    cout << "Gender: ";
-    string gender;
-    getline(cin, gender);
-    gender = capitaliseFirstLetter(gender);
-    while (!isValidGender(gender)) {
-        cerr << "Invalid input. Please enter a valid gender (Male,Female or Other)\n";
-        cout << "Gender: ";
-        getline(cin, gender);
-        gender = capitaliseFirstLetter(gender);
-    }
-    cout << "Age: ";
-    int age;
-    cin >> age;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || !isValidAge(age)) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input. Please enter a valid age\n";
-        cout << "Age: ";
-        cin >> age;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cout << "Date of birth: ";
-    string dateOfBirth;
-    getline(cin, dateOfBirth);
-    while (!isValidDateOfBirth(dateOfBirth)) {
-        cerr << "Invalid input. Please enter a valid date of birth (dd/mm/yyyy)\n";
-        cout << "Date of birth: ";
-        getline(cin, dateOfBirth);
-    }
-    cout << "ID number: ";
-    string idNumber;
-    getline(cin, idNumber);
-    while (!isValidIdNumber(idNumber)) {
-        cerr << "Invalid input. Please enter a valid ID number\n";
-        cout << "ID number: ";
-        getline(cin, idNumber);
-    }
-    cout << "Phone number: ";
-    string phoneNumber;
-    getline(cin, phoneNumber);
-    while (!isValidPhoneNumber(phoneNumber)) {
-        if (phoneNumber.empty()) {
-            break; // allow empty phone number
-        }
-        cerr << "Invalid input. Please enter a valid phone number\n";
-        cout << "Phone number: ";
-        getline(cin, phoneNumber);
-    }
-    cout << "Email address: ";
-    string emailAddress;
-    getline(cin, emailAddress);
-    while (!isValidEmailAddress(emailAddress)) {
-        if (emailAddress.empty()) {
-            break; // allow empty email address
-        }
-        cerr << "Invalid input. Please enter a valid email address\n";
-        cout << "Email address: ";
-        getline(cin, emailAddress);
-    }
-    cout << "Marital status: ";
-    string maritalStatus;
-    getline(cin, maritalStatus);
-    maritalStatus = capitaliseFirstLetter(maritalStatus);
-    while (!isValidMaritalStatus(maritalStatus)) {
-        cerr << "Invalid input. Please enter a valid marital status (Single, Married, Divorced, Widowed, Separated)\n";
-        cout << "Marital status: ";
-        getline(cin, maritalStatus);
-        maritalStatus = capitaliseFirstLetter(maritalStatus);
-    }
-    cout << "Occupation: ";
-    string occupation;
-    getline(cin, occupation);
-    occupation = capitaliseFirstLetter(occupation);
-    while (!isValidString(occupation)) {
-        if (occupation.empty()) {
-            break; // allow empty occupation
-        }
-        cerr << "Invalid input. Please enter a valid occupation\n";
-        cout << "Occupation: ";
-        getline(cin, occupation);
-        occupation = capitaliseFirstLetter(occupation);
-    }
-    cout << "Nationality: ";
-    string nationality;
-    getline(cin, nationality);
-    nationality = capitaliseFirstLetter(nationality);
-    while (!isValidString(nationality)) {
-        cerr << "Invalid input. Please enter a valid nationality\n";
-        getline(cin, nationality);
-        nationality = capitaliseFirstLetter(nationality);
-    }
-    cout << "House number: ";
-    string houseNumber;
-    getline(cin, houseNumber);
-    while (houseNumber.empty()) {
-        cerr << "Invalid input. Please enter a valid house number\n";
-        getline(cin, houseNumber);
-    }
-    cout << "Street name: ";
-    string streetName;
-    getline(cin, streetName);
-    streetName = capitaliseFirstLetter(streetName);
-    while (streetName.empty()) {
-        cerr << "Invalid input. Please enter a valid street name\n";
-        getline(cin, streetName);
-        streetName = capitaliseFirstLetter(streetName);
-    }
-    cout << "Town: ";
-    string town;
-    getline(cin, town);
-    town = capitaliseFirstLetter(town);
-    while (!isValidString(town)) {
-        cerr << "Invalid input. Please enter a valid town\n";
-        cout << "Town: ";
-        getline(cin, town);
-        town = capitaliseFirstLetter(town);
-    }
-    cout << "City: ";
-    string city;
-    getline(cin, city);
-    city = capitaliseFirstLetter(city);
-    while (!isValidString(city)) {
-        cerr << "Invalid input. Please enter a valid city\n";
-        cout << "City: ";
-        getline(cin, city);
-        city = capitaliseFirstLetter(city);
-    }
-    cout << "Postal code: ";
-    string postCode;
-    getline(cin, postCode);
-    while (!isValidPostalCode(postCode)) {
-        cerr << "Invalid input. Please enter a valid postal code\n";
-        cout << "Postal code: ";
-        getline(cin, postCode);
-    }
-    cout << "Province: ";
-    string province;
-    getline(cin, province);
-    province = capitaliseFirstLetter(province);
-    while (!isValidProvince(province)) {
-        cerr << "Invalid input. Please enter a valid province\n";
-        cout << "Province: ";
-        getline(cin, province);
-        province = capitaliseFirstLetter(province);
-    }
-    if (maritalStatus == "Married") {
-        addSpouseDetails();
+        outFile.close();
+        cout << "Client database file created successfully.\n";
     } else {
-    saveClientDetails(Client{
-        title, 
-        firstName, 
-        middleName, 
-        lastName, 
-        gender, 
-        age, 
-        dateOfBirth, 
-        idNumber, 
-        phoneNumber, 
-        emailAddress, 
-        maritalStatus, 
-        occupation, 
-        nationality, 
-        houseNumber, 
-        streetName, 
-        town, 
-        city, 
-        postCode, 
-        province
-    });
-    cout << "Client details saved successfully.\n";
+        cout << "Client database file found.\n";
+        file.close();
     }
 }
-// Function for student account
-void studentAccount() {
-    cout << "Student Account\n";
-    cout << "1. Open a Student Account.\n";
-    cout << "2. Balance Enquiry.\n";
-    cout << "3. Deposit.\n";
-    cout << "4. Withdraw.\n";
-    cout << "5. Quit.\n";
-    cout << "Please select an option: ";
-    int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 1 || choice > 5) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input.\n";
-        cout << "1. Open a Student Account.\n";
-        cout << "2. Balance Enquiry.\n";
-        cout << "3. Deposit.\n";
-        cout << "4. Withdraw.\n";
-        cout << "5. Quit.\n";
-        cout << "Please select an option: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    } if (choice == 1) {
-        openStudentAccount();
-    } if (choice == 2) {
-        cout << "Balance Enquiry\n";
-    } if (choice == 3) {
-        cout << "Deposit\n";
-    } if (choice == 4) {
-        cout << "Withdraw\n";
-    } if (choice == 5) {
-        cout << "Exiting the program. Goodbye!\n";
-        exit(0);
-    }
-    }
-// Function for investments
-void investments() {
-    cout << "Investments\n";
-    cout << "1. Rapid Investment and Growth Account (RIGA).\n";
-    cout << "2. Standard Investment and Growth Account (SIGA).\n";
-    cout << "3. Unit Trusts.\n";
-    cout << "4. Fixed Deposits.\n";
-    cout << "5. Treasury Bills.\n";
-    cout << "6. Quit.\n";
-    cout << "Please select an account: ";
-    int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 1 || choice > 6) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input.\n";
-        cout << "1. Rapid Investment and Growth Account (RIGA).\n";
-        cout << "2. Standard Investment and Growth Account (SIGA).\n";
-        cout << "3. Unit Trusts.\n";
-        cout << "4. Fixed Deposits.\n";
-        cout << "5. Treasury Bills.\n";
-        cout << "6. Quit.\n";
-        cout << "Please select an account: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    if (choice == 1) {
-        cout << "Rapid Investment and Growth Account (RIGA)\n";
-    } if (choice == 2) {
-        cout << "Standard Investment and Growth Account (SIGA)\n";
-    } if (choice == 3) {
-        cout << "Unit Trusts\n";
-    } if (choice == 4) {
-        cout << "Fixed Deposits\n";
-    } if (choice == 5) {
-        cout << "Treasury Bills\n";
-    } if (choice == 6) {
-        cout << "Exiting the program. Goodbye!\n";
-        exit(0);
-    }
-}
-// Function for credit
-void credit() {
-    cout << "Credit\n";
-    cout << "1. Personal Loans.\n";
-    cout << "2. Credit Cards.\n";
-    cout << "3. Business Loans.\n";
-    cout << "4. Quit.\n";
-    cout << "Please select an account: ";
-    int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 1 || choice > 4) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input.\n";
-        cout << "1. Personal Loans.\n";
-        cout << "2. Credit Cards.\n";
-        cout << "3. Business Loans.\n";
-        cout << "4. Quit.\n";
-        cout << "Please select an account: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    if (choice == 1) {
-        cout << "Personal Loans\n";
-    } if (choice == 2) {
-        cout << "Credit Cards\n";
-    } if (choice == 3) {
-        cout << "Business Loans\n";
-    } if (choice == 4) {
-        cout << "Exiting the program. Goodbye!\n";
-        exit(0);
-    }
-}
-// Function to update client details
+// Function to update client details in the database
 void updateClientDetails() {
-    cout << "Updating client details\n";
-    cout << "Enter the ID number of the client to update\n";
-    cout << "ID Number: ";
+    cout << "Updating client details...\n";
+    cout << "Enter the ID number of the client to update: ";
     string idNumber;
     getline(cin, idNumber);
-    while (!isValidIdNumber(idNumber)) {
-        cerr << "Invalid input. Please enter a valid ID number\n";
-        cout << "ID Number: ";
-        getline(cin, idNumber);
+    if (!isValidIdNumber(idNumber)) {
+        cout << "Invalid ID number. Please enter a valid ID number.\n";
+        return;
     }
-    ifstream inFile("users.txt");
-    if (!inFile.is_open()) {
+    ifstream userFile("users.txt");
+    if (!userFile.is_open()) {
         cerr << "Error opening user file.\n";
         return;
     }
-    vector<string> lines;
-    string line;
-    bool found = false;
-    while (getline(inFile, line)) {
-        lines.push_back(line);
-    }
-    inFile.close();
-    ofstream outFile("users.txt");
-    if (!outFile.is_open()) {
-        cerr << "Error opening file for writing.\n";
+    ofstream tempFile("temp.txt");
+    if (!tempFile.is_open()) {
+        cerr << "Error opening temporary file.\n";
+        userFile.close();
         return;
     }
-    for (size_t i = 0; i < lines.size(); ++i) {
-        if (lines[i].find("ID Number: " + idNumber) != string::npos) {
+    string line;
+    bool found = false;
+    bool skipRecord = false;
+
+    while (getline(userFile, line)) {
+        if (line.find("ID Number: " + idNumber) != string::npos) {
             found = true;
-            cout << "Client details found. Please enter new details.\n";
-            // Skip current details
-            while (i < lines.size() && lines[i] != "----------------------------------------") {
-                ++i;
-            }
-            // Skip next line
-            ++i;
-            // Get new details from user
+            skipRecord = true;
+            cout << "Client found. Enter new details:\n";
+            Client client;
+            client.idNumber = idNumber;
             cout << "Title: ";
-            string title;
-            getline(cin, title);
-            title = capitaliseFirstLetter(title);
-            while (!isValidTitle(title)) {
-                cerr << "Invalid input. Please enter a valid title (Mr, Ms, Mrs, Miss, Dr, Prof)\n";
+            getline(cin, client.title);
+            client.title = capitaliseFirstLetter(client.title);
+            while (!isValidTitle(client.title)) {
+                cout << "Invalid title. Please enter a valid title (Mr, Ms, Miss, Mrs, Dr, Prof)\n";
                 cout << "Title: ";
-                getline(cin, title);
-                title = capitaliseFirstLetter(title);
+                getline(cin, client.title);
+                client.title = capitaliseFirstLetter(client.title);
             }
             cout << "First Name: ";
-            string firstName;
-            getline(cin, firstName);
-            firstName = capitaliseFirstLetter(firstName);
-            while (!isValidString(firstName)) {
-                cerr << "Invalid input. Please enter a valid first name\n";
+            getline(cin, client.firstName);
+            client.firstName = capitaliseFirstLetter(client.firstName);
+            while (!isValidString(client.firstName)) {
+                cout << "Invalid name. Please enter a valid name.\n";
                 cout << "First Name: ";
-                getline(cin, firstName);
-                firstName = capitaliseFirstLetter(firstName);
+                getline(cin, client.firstName);
+                client.firstName = capitaliseFirstLetter(client.firstName);
             }
             cout << "Middle Name: ";
-            string middleName;
-            getline(cin, middleName);
-            middleName = capitaliseFirstLetter(middleName);
-            while (!isValidString(middleName)) {
-                if (middleName.empty()) {
-                    break; // allow empty middle name
-                }
-                cerr << "Invalid input. Please enter a valid middle name\n";
-                cout << "Middle Name: ";
-                getline(cin, middleName);
-                middleName = capitaliseFirstLetter(middleName);
-            }
-            cout << "Last Name: ";
-            string lastName;
-            getline(cin, lastName);
-            lastName = capitaliseFirstLetter(lastName);
-            while (!isValidString(lastName)) {
-                cerr << "Invalid input. Please enter a valid last name\n";
-                cout << "Last Name: ";
-                getline(cin, lastName);
-                lastName = capitaliseFirstLetter(lastName);
-            }
-            cout << "Gender: ";
-            string gender;
-            getline(cin, gender);
-            gender = capitaliseFirstLetter(gender);
-            while (!isValidGender(gender)) {
-                cerr << "Invalid input. Please enter a valid gender (Male, Female, or Other)\n";
-                cout << "Gender: ";
-                getline(cin, gender);
-                gender = capitaliseFirstLetter(gender);
-            }
-            cout << "Age: ";
-            int age;
-            cin >> age;
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            while (cin.fail() || !isValidAge(age)) {
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                cerr << "Invalid input. Please enter a valid age\n";
-                cout << "Age: ";
-                cin >> age;
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-            }
-            cout << "Date of Birth: ";
-            string dateOfBirth;
-            getline(cin, dateOfBirth);
-            while (!isValidDateOfBirth(dateOfBirth)) {
-                cerr << "Invalid input. Please enter a valid date of birth\n";
-                cout << "Date of Birth: ";
-                getline(cin, dateOfBirth);
-            }
-            cout << "ID Number: ";
-            getline(cin, idNumber);
-            while (!isValidIdNumber(idNumber)) {
-                cerr << "Invalid input. Please enter a valid ID number\n";
-                cout << "ID Number: ";
-                getline(cin, idNumber);
-            }
-            cout << "Phone Number: ";
-            string phoneNumber;
-            getline(cin, phoneNumber);
-            while (!isValidPhoneNumber(phoneNumber)) {
-                if (phoneNumber.empty()) {
-                    break; // allow empty phone number
-                }
-                cerr << "Invalid input. Please enter a valid phone number\n";
-                cout << "Phone Number: ";
-                getline(cin, phoneNumber);
-            }
-            cout << "Email Address: ";
-            string emailAddress;
-            while (!isValidEmailAddress(emailAddress)) {
-                if (emailAddress.empty()) {
-                    break; // allow empty email address
-                }
-                cerr << "Invalid input. Please enter a valid email address\n";
-                cout << "Email Address: ";
-                getline(cin, emailAddress);
-            }
-            cout << "Marital Status: ";
-            string maritalStatus;
-            getline(cin, maritalStatus);
-            maritalStatus = capitaliseFirstLetter(maritalStatus);
-            while (!isValidMaritalStatus(maritalStatus)) {
-                cerr << "Invalid input. Please enter a valid marital status (Single, Married, Divorced, Widowed, Separated)\n";
-                cout << "Marital Status: ";
-                getline(cin, maritalStatus);
-                maritalStatus = capitaliseFirstLetter(maritalStatus);
-            }
-            cout << "Occupation: ";
-            string occupation;
-            getline(cin, occupation);
-            occupation = capitaliseFirstLetter(occupation);
-            while (!isValidString(occupation)) {
-                cerr << "Invalid input. Please enter a valid occupation\n";
-                cout << "Occupation: ";
-                getline(cin, occupation);
-                occupation = capitaliseFirstLetter(occupation);
-            }
-            cout << "Nationality: ";
-            string nationality;
-            getline(cin, nationality);
-            nationality = capitaliseFirstLetter(nationality);
-            while (!isValidString(nationality)) {
-                cerr << "Invalid input. Please enter a valid nationality\n";
-                cout << "Nationality: ";
-                getline(cin, nationality);
-                nationality = capitaliseFirstLetter(nationality);
-            }
-            cout << "House Number: ";
-            string houseNumber;
-            getline(cin, houseNumber);
-            while (houseNumber.empty()) {
-                cerr << "Invalid input. Please enter a valid house number\n";
-                cout << "House Number: ";
-                getline(cin, houseNumber);
-            }
-            cout << "Street Name: ";
-            string streetName;
-            getline(cin, streetName);
-            streetName = capitaliseFirstLetter(streetName);
-            while (streetName.empty()) {
-                cerr << "Invalid input. Please enter a valid street name\n";
-                cout << "Street Name: ";
-                getline(cin, streetName);
-                streetName = capitaliseFirstLetter(streetName);
-            }
-            cout << "Town: ";
-            string town;
-            getline(cin, town);
-            town = capitaliseFirstLetter(town);
-            while (!isValidString(town)) {
-                cerr << "Invalid input. Please enter a valid town\n";
-                cout << "Town: ";
-                getline(cin, town);
-                town = capitaliseFirstLetter(town);
-            }
-            cout << "City: ";
-            string city;
-            getline(cin, city);
-            city = capitaliseFirstLetter(city);
-            while (isValidString(city)) {
-                cerr << "Invalid input. Please enter a valid city\n";
-                getline(cin, city);
-                city = capitaliseFirstLetter(city);
-            }
-            cout << "Postal Code: ";
-            string postalCode;
-            getline(cin, postalCode);
-            while (!isValidPostalCode(postalCode)) {
-                cerr << "Invalid input. Please enter a valid postal code\n";
-                cout << "Postal Code: ";
-                getline(cin, postalCode);
-            }
-            cout << "Province: ";
-            string province;
-            getline(cin, province);
-            province = capitaliseFirstLetter(province);
-            while (!isValidProvince(province)) {
-                cerr << "Invalid input. Please enter a valid province\n";
-                getline(cin, province);
-                province = capitaliseFirstLetter(province);
-            }
-            cout << "-----------------------------------------\n";
-            outFile << "Title: " << title << "\n";
-            outFile << "First Name: " << firstName << "\n";
-            outFile << "Middle Name: " << middleName << "\n";
-            outFile << "Last Name: " << lastName << "\n";
-            outFile << "Gender: " << gender << "\n";
-            outFile << "Age: " << age << "\n";
-            outFile << "Date of Birth: " << dateOfBirth << "\n";
-            outFile << "ID Number: " << idNumber << "\n";
-            outFile << "Phone Number: " << phoneNumber << "\n";
-            outFile << "Email Address: " << emailAddress << "\n";
-            outFile << "Marital Status: " << maritalStatus << "\n";
-            outFile << "Occupation: " << occupation << "\n";
-            outFile << "Nationality: " << nationality << "\n";
-            outFile << "House Number: " << houseNumber << "\n";
-            outFile << "Street Name: " << streetName << "\n";
-            outFile << "Town: " << town << "\n";
-            outFile << "City: " << city << "\n";
-            outFile << "Postal Code: " << postalCode << "\n";
-            outFile << "Province: " << province << "\n";
-            outFile << "-----------------------------------------\n";
-            outFile.close();
-            cout << "User details updated successfully.\n";
-            return;
-        }
-    }
-    if (!found) {
-        cout << "Client with ID number " << idNumber << " not found.\n";
-        return;
-    }
-}
-// Function to view user details
-void viewClientDetails() {
-    cout << "Enter user ID number to view details: ";
-    string identity;
-    getline(cin, identity);
-
-    ifstream inFile("users.txt");
-    if (!inFile.good()) {
-        cerr << "Error opening file.\n";
-        return;
-    }
-
-    string line;
-    bool found = false;
-    std::vector<std::string> record;
-
-    while (getline(inFile, line)) {
-        if (line == "-----------------------------------------") {
-            // End of a record. Check if it contains the target ID.
-            bool hasId = false;
-            for (const auto& l : record) {
-                if (l.find("ID Number: " + identity) != string::npos) {
-                    hasId = true;
+            getline(cin, client.middleName);
+            client.middleName = capitaliseFirstLetter(client.middleName);
+            while (!isValidString(client.middleName)) {
+                if (client.middleName.empty()) {
                     break;
                 }
+                cout << "Invalid name. Please enter a valid name.\n";
+                cout << "Middle Name: ";
+                getline(cin, client.middleName);
+                client.middleName = capitaliseFirstLetter(client.middleName);
             }
-            if (hasId) {
-                cout << "User details found:\n";
-                for (const auto& l : record) {
-                    cout << l << "\n";
+            cout << "Last Name: ";
+            getline(cin, client.lastName);
+            client.lastName = capitaliseFirstLetter(client.lastName);
+            while (!isValidString(client.lastName)) {
+                cout << "Invalid name. Please enter a valid name.\n";
+                cout << "Last Name: ";
+                getline(cin, client.lastName);
+                client.lastName = capitaliseFirstLetter(client.lastName);
+            }
+            cout << "Gender: ";
+            getline(cin, client.gender);
+            client.gender = capitaliseFirstLetter(client.gender);
+            while (!isValidGender(client.gender)) {
+                cout << "Invalid gender. Please enter a valid gender (Male, Female, Other).\n";
+                cout << "Gender: ";
+                getline(cin, client.gender);
+                client.gender = capitaliseFirstLetter(client.gender);
+            }
+            cout << "Age: ";
+            cin >> client.age;
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            while (!isValidAge(client.age)) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Invalid age. Please enter a valid age.\n";
+                cout << "Age: ";
+                cin >> client.age;
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            }
+            cout << "Date of Birth: ";
+            getline(cin, client.dateOfBirth);
+            while (!isValidDateOfBirth(client.dateOfBirth)) {
+                cout << "Invalid date of birth. Please enter a valid date of birth in the format dd/mm/yyyy.\n";
+                cout << "Date of Birth: ";
+                getline(cin, client.dateOfBirth);
+            }
+            cout << "Phone Number: ";
+            getline(cin, client.phoneNumber);
+            while (!isValidPhoneNumber(client.phoneNumber)) {
+                if (client.phoneNumber.empty()) {
+                    break;
                 }
-                cout << "-----------------------------------------\n";
-                found = true;
-                break;
+                cout << "Invalid phone number. Please enter a valid phone number.\n";
+                cout << "Phone Number: ";
+                getline(cin, client.phoneNumber);
             }
-            record.clear();
-        } else {
-            record.push_back(line);
+            cout << "Email Address: ";
+            getline(cin, client.emailAddress);
+            while (!isValidEmailAddress(client.emailAddress)) {
+                if (client.emailAddress.empty()) {
+                    break;
+                }
+                cout << "Invalid email address. Please enter a valid email address.\n";
+                cout << "Email Address: ";
+                getline(cin, client.emailAddress);
+            }
+            cout << "Marital Status: ";
+            getline(cin, client.maritalStatus);
+            client.maritalStatus = capitaliseFirstLetter(client.maritalStatus);
+            while (!isValidMaritalStatus(client.maritalStatus)) {
+                cout << "Invalid marital status. Please enter a valid marital status (Single, Married, Divorced, Widowed, Separated).\n";
+                cout << "Marital Status: ";
+                getline(cin, client.maritalStatus);
+                client.maritalStatus = capitaliseFirstLetter(client.maritalStatus);
+            }
+            if (client.maritalStatus == "Married") {
+                cout << "Spouse First Name: ";
+                getline(cin, client.spouseFirstName);
+                client.spouseFirstName = capitaliseFirstLetter(client.spouseFirstName);
+                while (!isValidString(client.spouseFirstName)) {
+                    cout << "Invalid spouse first name. Please enter a valid spouse first name.\n";
+                    cout << "Spouse First Name: ";
+                    getline(cin, client.spouseFirstName);
+                    client.spouseFirstName = capitaliseFirstLetter(client.spouseFirstName);
+                }
+                cout << "Spouse Last Name: ";
+                getline(cin, client.spouseLastName);
+                client.spouseLastName = capitaliseFirstLetter(client.spouseLastName);
+                while (!isValidString(client.spouseLastName)) {
+                    cout << "Invalid spouse last name. Please enter a valid spouse last name.\n";
+                    cout << "Spouse Last Name: ";
+                    getline(cin, client.spouseLastName);
+                    client.spouseLastName = capitaliseFirstLetter(client.spouseLastName);
+                }
+                cout << "Spouse Phone Number: ";
+                getline(cin, client.spousePhoneNumber);
+                while (!isValidPhoneNumber(client.spousePhoneNumber)) {
+                    cout << "Invalid spouse phone number. Please enter a valid spouse phone number.\n";
+                    cout << "Spouse Phone Number: ";
+                    getline(cin, client.spousePhoneNumber);
+                }
+            }
+            cout << "Occupation: ";
+            getline(cin, client.occupation);
+            client.occupation = capitaliseFirstLetter(client.occupation);
+            while (!isValidString(client.occupation)) {
+                cout << "Invalid occupation. Please enter a valid occupation.\n";
+                cout << "Occupation: ";
+                getline(cin, client.occupation);
+                client.occupation = capitaliseFirstLetter(client.occupation);
+            }
+            cout << "Nationality: ";
+            getline(cin, client.nationality);
+            client.nationality = capitaliseFirstLetter(client.nationality);
+            while (!isValidString(client.nationality)) {
+                cout << "Invalid nationality. Please enter a valid nationality.\n";
+                cout << "Nationality: ";
+                getline(cin, client.nationality);
+                client.nationality = capitaliseFirstLetter(client.nationality);
+            }
+            cout << "House Number: ";
+            getline(cin, client.houseNumber);
+            while (client.houseNumber.empty()) {
+                cout << "Invalid house number. Please enter a valid house number.\n";
+                cout << "House Number: ";
+                getline(cin, client.houseNumber);
+            }
+            cout << "Street Name: ";
+            getline(cin, client.streetName);
+            client.streetName = capitaliseFirstLetter(client.streetName);
+            while (client.streetName.empty()) {
+                cout << "Invalid street name. Please enter a valid street name.\n";
+                cout << "Street Name: ";
+                getline(cin, client.streetName);
+                client.streetName = capitaliseFirstLetter(client.streetName);
+            }
+            cout << "Town: ";
+            getline(cin, client.town);
+            client.town = capitaliseFirstLetter(client.town);
+            while (!isValidString(client.town)) {
+                cout << "Invalid town. Please enter a valid town.\n";
+                cout << "Town: ";
+                getline(cin, client.town);
+                client.town = capitaliseFirstLetter(client.town);
+            }
+            cout << "City: ";
+            getline(cin, client.city);
+            client.city = capitaliseFirstLetter(client.city);
+            while (!isValidString(client.city)) {
+                cout << "Invalid city. Please enter a valid city.\n";
+                cout << "City: ";
+                getline(cin, client.city);
+                client.city = capitaliseFirstLetter(client.city);
+            }
+            cout << "Postal Code: ";
+            getline(cin, client.postalCode);
+            while (!isValidPostalCode(client.postalCode)) {
+                cout << "Invalid postal code. Please enter a valid postal code.\n";
+                cout << "Postal Code: ";
+                getline(cin, client.postalCode);
+            }
+            cout << "Province: ";
+            getline(cin, client.province);
+            client.province = capitaliseFirstLetter(client.province);
+            while (!isValidProvince(client.province)) {
+                cout << "Invalid province. Please enter a valid province.\n";
+                cout << "Province: ";
+                getline(cin, client.province);
+                client.province = capitaliseFirstLetter(client.province);
+            }
+            cout << "Card Number: ";
+            getline(cin, client.cardNumber);
+            while (!isValidCardNumber(client.cardNumber)) {
+                cout << "Invalid card number. Please enter a valid card number.\n";
+                cout << "Card Number: ";
+                getline(cin, client.cardNumber);
+            }
+            cout << "Account Number: ";
+            getline(cin, client.accountNumber);
+            while (!isValidAccountNumber(client.accountNumber)) {
+                cout << "Invalid account number. Please enter a valid account number.\n";
+                cout << "Account Number: ";
+                getline(cin, client.accountNumber);
+            }
+            cout << "CVV Number: ";
+            getline(cin, client.cvvNumber);
+            while (!isValidCVVNumber(client.cvvNumber)) {
+                cout << "Invalid CVV number. Please enter a valid CVV number.\n";
+                cout << "CVV Number: ";
+                getline(cin, client.cvvNumber);
+            }
+            cout << "Pin Number: ";
+            getline(cin, client.pinNumber);
+            while (!isValidPinNumber(client.pinNumber)) {
+                cout << "Invalid pin number. Please enter a valid pin number.\n";
+                cout << "Pin Number: ";
+                getline(cin, client.pinNumber);
+            }
+
+            tempFile << "Title: " << client.title << "\n";
+            tempFile << "First Name: " << client.firstName << "\n";
+            tempFile << "Middle Name: " << client.middleName << "\n";
+            tempFile << "Last Name: " << client.lastName << "\n";
+            tempFile << "Gender: " << client.gender << "\n";
+            tempFile << "Age: " << client.age << "\n";
+            tempFile << "Date of Birth: " << client.dateOfBirth << "\n";
+            tempFile << "ID Number: " << client.idNumber << "\n";
+            tempFile << "Phone Number: " << client.phoneNumber << "\n";
+            tempFile << "Email Address: " << client.emailAddress << "\n";
+            tempFile << "Marital Status: " << client.maritalStatus << "\n";
+            if (client.maritalStatus == "Married") {
+                tempFile << "Spouse First Name: " << client.spouseFirstName << "\n";
+                tempFile << "Spouse Last Name: " << client.spouseLastName << "\n";
+                tempFile << "Spouse Phone Number: " << client.spousePhoneNumber << "\n";
+            }
+            tempFile << "Occupation: " << client.occupation << "\n";
+            tempFile << "Nationality: " << client.nationality << "\n";
+            tempFile << "House Number: " << client.houseNumber << "\n";
+            tempFile << "Street Name: " << client.streetName << "\n";
+            tempFile << "Town: " << client.town << "\n";
+            tempFile << "City: " << client.city << "\n";
+            tempFile << "Postal Code: " << client.postalCode << "\n";
+            tempFile << "Province: " << client.province << "\n";
+            tempFile << "Card Number: " << client.cardNumber << "\n";
+            tempFile << "Account Number: " << client.accountNumber << "\n";
+            tempFile << "CVV Number: " << client.cvvNumber << "\n";
+            tempFile << "Pin Number: " << client.pinNumber << "\n";
+            tempFile << "-----------------------------------------\n";
+            cout << "Client details saved successfully.\n";
+            continue;
         }
+
+        if (skipRecord) {
+            if (line == "-----------------------------------------") {
+                tempFile << line << "\n";
+                skipRecord = false;
+            }
+            continue;
+        }
+
+        tempFile << line << "\n";
     }
 
-    // In case the file doesn't end with a separator, also check the last buffered record
-    if (!found && !record.empty()) {
-        bool hasId = false;
-        for (const auto& l : record) {
-            if (l.find("ID Number: " + identity) != string::npos) {
-                hasId = true;
-                break;
-            }
-        }
-        if (hasId) {
-            cout << "User details found:\n";
-            for (const auto& l : record) {
-                cout << l << "\n";
-            }
-            cout << "-----------------------------------------\n";
-            found = true;
-        }
-    }
+    userFile.close();
+    tempFile.close();
 
     if (!found) {
-        cerr << "User not found.\n";
+        remove("temp.txt");
+        cout << "No client found with that ID number.\n";
+        return;
     }
 
-    inFile.close();
+    remove("users.txt");
+    rename("temp.txt", "users.txt");
+    cout << "Client details updated successfully.\n";
 }
-
-
-// Function for opening a savings account
-void openSavingsAccount() {
-    cout << "Opening a Savings Account\n";
+// Function to collect client details
+void collectClientDetails() {
     cout << "Title: ";
     string title;
     getline(cin, title);
     title = capitaliseFirstLetter(title);
     while (!isValidTitle(title)) {
-        cerr << "Invalid input. Please enter a valid title (Mr, Ms, Mrs, Miss, Dr, Prof)\n";
+        cout << "Invalid title. Please enter a valid title (Mr, Ms, Miss, Mrs, Dr, Prof)\n";
         cout << "Title: ";
         getline(cin, title);
         title = capitaliseFirstLetter(title);
@@ -1137,7 +594,7 @@ void openSavingsAccount() {
     getline(cin, firstName);
     firstName = capitaliseFirstLetter(firstName);
     while (!isValidString(firstName)) {
-        cerr << "Invalid input. Please enter a valid first name\n";
+        cout << "Invalid first name. Please enter a valid first name.\n";
         cout << "First Name: ";
         getline(cin, firstName);
         firstName = capitaliseFirstLetter(firstName);
@@ -1148,9 +605,9 @@ void openSavingsAccount() {
     middleName = capitaliseFirstLetter(middleName);
     while (!isValidString(middleName)) {
         if (middleName.empty()) {
-            break; // allow blank middle name
+            break; // Allow empty middle name
         }
-        cerr << "Invalid input. Please enter a valid middle name\n";
+        cout << "Invalid middle name. Please enter a valid middle name.\n";
         cout << "Middle Name: ";
         getline(cin, middleName);
         middleName = capitaliseFirstLetter(middleName);
@@ -1160,7 +617,7 @@ void openSavingsAccount() {
     getline(cin, lastName);
     lastName = capitaliseFirstLetter(lastName);
     while (!isValidString(lastName)) {
-        cerr << "Invalid input. Please enter a valid last name\n";
+        cout << "Invalid last name. Please enter a valid last name.\n";
         cout << "Last Name: ";
         getline(cin, lastName);
         lastName = capitaliseFirstLetter(lastName);
@@ -1170,7 +627,7 @@ void openSavingsAccount() {
     getline(cin, gender);
     gender = capitaliseFirstLetter(gender);
     while (!isValidGender(gender)) {
-        cerr << "Invalid input. Please enter a valid gender (Male, Female, Other)\n";
+        cout << "Invalid gender. Please enter a valid gender (Male, Female, Other).\n";
         cout << "Gender: ";
         getline(cin, gender);
         gender = capitaliseFirstLetter(gender);
@@ -1178,246 +635,28 @@ void openSavingsAccount() {
     cout << "Age: ";
     int age;
     cin >> age;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || !isValidAge(age)) {
+    cin.ignore(std::numeric_limits<streamsize>::max(), '\n');
+    while (!isValidAge(age)) {
         cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input. Please enter a valid age between 18 and 120\n";
+        cin.ignore(std::numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid age. Please enter a valid age.\n";
         cout << "Age: ";
         cin >> age;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    cout << "Date of Birth (dd/mm/yyyy): ";
-    string dateOfBirth;
-    getline(cin, dateOfBirth);
-    while (!isValidDateOfBirth(dateOfBirth)) {
-        cerr << "Invalid date of birth. Please enter a valid date of birth (dd/mm/yyyy)\n";
-        cout << "Date of Birth (dd/mm/yyyy): ";
-        getline(cin, dateOfBirth);
-    }
-    cout << "ID Number: ";
-    string idNumber;
-    getline(cin, idNumber);
-    while (!isValidIdNumber(idNumber)) {
-        cerr << "Invalid ID number. Please enter a valid ID number\n";
-        cout << "ID Number: ";
-        getline(cin, idNumber);
-    }
-    cout << "Phone Number: ";
-    string phoneNumber;
-    getline(cin, phoneNumber);
-    while (!isValidPhoneNumber(phoneNumber)) {
-        if (phoneNumber.empty()) {
-            break; // allow empty phone number
-        }
-        cerr << "Invalid phone number. Please enter a valid phone number\n";
-        cout << "Phone Number: ";
-        getline(cin, phoneNumber);
-    }
-    cout << "Email Address: ";
-    string emailAddress;
-    getline(cin, emailAddress);
-    while (!isValidEmailAddress(emailAddress)) {
-        if (emailAddress.empty()) {
-            break; // allow empty email address
-        } 
-        cerr << "Invalid email address. Please enter a valid email address\n";
-        cout << "Email Address: ";
-        getline(cin, emailAddress);
-    }
-    cout << "Marital Status: ";
-    string maritalStatus;
-    getline(cin, maritalStatus);
-    maritalStatus = capitaliseFirstLetter(maritalStatus);
-    while (!isValidMaritalStatus(maritalStatus)) {
-        cerr << "Invalid input. Please enter a valid marital status (Single, Married, Divorced, Widowed, Separated)\n";
-        cout << "Marital Status: ";
-        getline(cin, maritalStatus);
-        maritalStatus = capitaliseFirstLetter(maritalStatus);
-    }
-    cout << "Occupation: ";
-    string occupation;
-    getline(cin, occupation);
-    occupation = capitaliseFirstLetter(occupation);
-    while (!isValidString(occupation)) {
-        cerr << "Invalid input. Please enter a valid occupation\n";
-        cout << "Occupation: ";
-        getline(cin, occupation);
-        occupation = capitaliseFirstLetter(occupation);
-    }
-    cout << "Nationality: ";
-    string nationality;
-    getline(cin, nationality);
-    nationality = capitaliseFirstLetter(nationality);
-    while (!isValidString(nationality)) {
-        cerr << "Invalid input. Please enter a valid nationality\n";
-        cout << "Nationality: ";
-        getline(cin, nationality);
-        nationality = capitaliseFirstLetter(nationality);
-    }
-    cout << "House Number: ";
-    string houseNumber;
-    getline(cin, houseNumber);
-    while (houseNumber.empty()) {
-        cerr << "Invalid input. Please enter a valid house number\n";
-        cout << "House Number: ";
-        getline(cin, houseNumber);
-    }
-    cout << "Street Name: ";
-    string streetName;
-    getline(cin, streetName);
-    streetName = capitaliseFirstLetter(streetName);
-    while (streetName.empty()) {
-        cerr << "Invalid input. Please enter a valid street name\n";
-        cout << "Street Name: ";
-        getline(cin, streetName);
-        streetName = capitaliseFirstLetter(streetName);
-    }
-    cout << "Town: ";
-    string town;
-    getline(cin, town);
-    town = capitaliseFirstLetter(town);
-    while (!isValidString(town)) {
-        cerr << "Invalid input. Please enter a valid town\n";
-        cout << "Town: ";
-        getline(cin, town);
-        town = capitaliseFirstLetter(town);
-    }
-    cout << "City: ";
-    string city;
-    getline(cin, city);
-    city = capitaliseFirstLetter(city);
-    while (!isValidString(city)) {
-        cerr << "Invalid input. Please enter a valid city\n";
-        cout << "City: ";
-        getline(cin, city);
-        city = capitaliseFirstLetter(city);
-    }
-    cout << "Postal Code: ";
-    string postalCode;
-    getline(cin, postalCode);
-    while (!isValidPostalCode(postalCode)) {
-        cerr << "Invalid input. Please enter a valid postal code\n";
-        cout << "Postal Code: ";
-        getline(cin, postalCode);
-    }
-    cout << "Province: ";
-    string province;
-    getline(cin, province);
-    province = capitaliseFirstLetter(province);
-    while (!isValidProvince(province)) {
-        cerr << "Invalid input. Please enter a valid province\n";
-        cout << "Province: ";
-        getline(cin, province);
-        province = capitaliseFirstLetter(province);
-    }
-    if (maritalStatus == "Married") {
-        addSpouseDetails();
-    }
-    saveClientDetails(Client{
-        title, 
-        firstName, 
-        middleName, 
-        lastName, 
-        gender, 
-        age, 
-        dateOfBirth, 
-        idNumber, 
-        phoneNumber, 
-        emailAddress, 
-        maritalStatus, 
-        occupation, 
-        nationality, 
-        houseNumber, 
-        streetName, 
-        town, 
-        city, 
-        postalCode, 
-        province});
-    cout << "Savings account for " << firstName << " " << lastName << " opened successfully.\n";
-}
-// Function for opening a save lite account
-void openSaveLiteAccount() {
-    cout << "Opening a Save Lite Account\n";
-    cout << "Title: ";
-    string title;
-    getline(cin, title);
-    title = capitaliseFirstLetter(title);
-    while (!isValidTitle(title)) {
-        cerr << "Invalid input. Please enter a valid title (Mr, Ms, Mrs, Miss, Dr, Prof)\n";
-        cout << "Title: ";
-        getline(cin, title);
-        title = capitaliseFirstLetter(title);
-    }
-    cout << "First Name: ";
-    string firstName;
-    getline(cin, firstName);
-    firstName = capitaliseFirstLetter(firstName);
-    while (!isValidString(firstName)) {
-        cerr << "Invalid input. Please enter a valid first name\n";
-        cout << "First Name: ";
-        getline(cin, firstName);
-        firstName = capitaliseFirstLetter(firstName);
-    }
-    cout << "Middle Name: ";
-    string middleName;
-    getline(cin, middleName);
-    middleName = capitaliseFirstLetter(middleName);
-    while (!isValidString(middleName)) {
-        if (middleName.empty()) {
-            break; // allow empty middle name
-        }
-        cerr << "Invalid input. Please enter a valid middle name\n";
-        cout << "Middle Name: ";
-        getline(cin, middleName);
-        middleName = capitaliseFirstLetter(middleName);
-    }
-    cout << "Last Name: ";
-    string lastName;
-    getline(cin, lastName);
-    lastName = capitaliseFirstLetter(lastName);
-    while (!isValidString(lastName)) {
-        cerr << "Invalid input. Please enter a valid last name\n";
-        cout << "Last Name: ";
-        getline(cin, lastName);
-        lastName = capitaliseFirstLetter(lastName);
-
-    }
-    cout << "Gender: ";
-    string gender;
-    getline(cin, gender);
-    gender = capitaliseFirstLetter(gender);
-    while (!isValidGender(gender)) {
-        cerr << "Invalid input. Please enter a valid gender (Male, Female, Other)\n";
-        cout << "Gender: ";
-        getline(cin, gender);
-        gender = capitaliseFirstLetter(gender);
-    }
-    cout << "Age: ";
-    int age;
-    cin >> age;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || !isValidAge(age)) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input. Please enter a valid age\n";
-        cout << "Age: ";
-        cin >> age;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin.ignore(std::numeric_limits<streamsize>::max(), '\n');
     }
     cout << "Date of Birth: ";
     string dateOfBirth;
     getline(cin, dateOfBirth);
     while (!isValidDateOfBirth(dateOfBirth)) {
-        cerr << "Invalid input. Please enter a valid date of birth\n";
+        cout << "Invalid date of birth. Please enter a valid date of birth in the format dd/mm/yyyy.\n";
         cout << "Date of Birth: ";
         getline(cin, dateOfBirth);
     }
-    cout << "ID Number: ";   
+    cout << "ID Number: ";
     string idNumber;
     getline(cin, idNumber);
     while (!isValidIdNumber(idNumber)) {
-        cerr << "Invalid input. Please enter a valid ID number\n";
+        cout << "Invalid ID number. Please enter a valid ID number.\n";
         cout << "ID Number: ";
         getline(cin, idNumber);
     }
@@ -1425,37 +664,75 @@ void openSaveLiteAccount() {
     string phoneNumber;
     getline(cin, phoneNumber);
     while (!isValidPhoneNumber(phoneNumber)) {
-        cerr << "Invalid input. Please enter a valid phone number\n";
+    if (phoneNumber.empty()){
+	break; //Allow empty phone number
+	}
+        cout << "Invalid phone number. Please enter a valid phone number.\n";
         cout << "Phone Number: ";
         getline(cin, phoneNumber);
     }
     cout << "Email Address: ";
     string emailAddress;
     getline(cin, emailAddress);
-    while (!isValidEmailAddress(emailAddress)) {
-        if (emailAddress.empty()) {
-            break; // allow empty email address
+    while (!isValidEmailAddress(emailAddress)) { 
+    if (emailAddress.empty()){
+        break; // Allow empty email address
         }
-        cerr << "Invalid input. Please enter a valid email address\n";
+        cout << "Invalid email address. Please enter a valid email address.\n";
         cout << "Email Address: ";
         getline(cin, emailAddress);
     }
-    cout << "Marital Status (Single, Married, Divorced, Widowed, Separated): ";
+    string spouseFirstName;
+    string spouseLastName;
+    string spousePhoneNumber;
+    cout << "Marital Status: ";
     string maritalStatus;
     getline(cin, maritalStatus);
     maritalStatus = capitaliseFirstLetter(maritalStatus);
     while (!isValidMaritalStatus(maritalStatus)) {
-        cerr << "Invalid input. Please enter a valid marital status (Single, Married, Divorced, Widowed, Separated)\n";
+        cout << "Invalid marital status. Please enter a valid marital status (Single, Married, Divorced, Widowed).\n";
         cout << "Marital Status: ";
         getline(cin, maritalStatus);
         maritalStatus = capitaliseFirstLetter(maritalStatus);
+    }
+    if (maritalStatus == "Married") {
+        cout << "Spouse First Name: ";
+        string spouseFirstName;
+        getline(cin, spouseFirstName);
+        spouseFirstName = capitaliseFirstLetter(spouseFirstName);
+        while (!isValidString(spouseFirstName)) {
+            cout << "Invalid spouse first name. Please enter a valid spouse first name.\n";
+            cout << "Spouse First Name: ";
+            getline(cin, spouseFirstName);
+            spouseFirstName = capitaliseFirstLetter(spouseFirstName);
+        }
+        cout << "Spouse Last Name: ";
+        string spouseLastName;
+        getline(cin, spouseLastName);
+        spouseLastName = capitaliseFirstLetter(spouseLastName);
+        while (!isValidString(spouseLastName)) {
+            cout << "Invalid spouse last name. Please enter a valid spouse last name.\n";
+            cout << "Spouse Last Name: ";
+            getline(cin, spouseLastName);
+            spouseLastName = capitaliseFirstLetter(spouseLastName);
+        }
+        cout << "Spouse Phone Number: ";
+        string spousePhoneNumber;
+        getline(cin, spousePhoneNumber);
+        spousePhoneNumber = capitaliseFirstLetter(spousePhoneNumber);
+        while (!isValidPhoneNumber(spousePhoneNumber)) {
+            cout << "Invalid spouse phone number. Please enter a valid spouse phone number.\n";
+            cout << "Spouse Phone Number: ";
+            getline(cin, spousePhoneNumber);
+            spousePhoneNumber = capitaliseFirstLetter(spousePhoneNumber);
+        }
     }
     cout << "Occupation: ";
     string occupation;
     getline(cin, occupation);
     occupation = capitaliseFirstLetter(occupation);
     while (!isValidString(occupation)) {
-        cerr << "Invalid input. Please enter a valid occupation\n";
+        cout << "Invalid occupation. Please enter a valid occupation.\n";
         cout << "Occupation: ";
         getline(cin, occupation);
         occupation = capitaliseFirstLetter(occupation);
@@ -1465,26 +742,27 @@ void openSaveLiteAccount() {
     getline(cin, nationality);
     nationality = capitaliseFirstLetter(nationality);
     while (!isValidString(nationality)) {
-        cerr << "Invalid input. Please enter a valid nationality\n";
+        cout << "Invalid nationality. Please enter a valid nationality.\n";
         cout << "Nationality: ";
         getline(cin, nationality);
         nationality = capitaliseFirstLetter(nationality);
-
     }
     cout << "House Number: ";
     string houseNumber;
     getline(cin, houseNumber);
+    houseNumber = capitaliseFirstLetter(houseNumber);
     while (houseNumber.empty()) {
-        cerr << "Invalid input. Please enter a valid house number\n";
+        cout << "Invalid house number. Please enter a valid house number.\n";
         cout << "House Number: ";
         getline(cin, houseNumber);
+        houseNumber = capitaliseFirstLetter(houseNumber);
     }
     cout << "Street Name: ";
     string streetName;
     getline(cin, streetName);
     streetName = capitaliseFirstLetter(streetName);
     while (streetName.empty()) {
-        cerr << "Invalid input. Please enter a valid street name\n";
+        cout << "Invalid street name. Please enter a valid street name.\n";
         cout << "Street Name: ";
         getline(cin, streetName);
         streetName = capitaliseFirstLetter(streetName);
@@ -1494,18 +772,17 @@ void openSaveLiteAccount() {
     getline(cin, town);
     town = capitaliseFirstLetter(town);
     while (!isValidString(town)) {
-        cerr << "Invalid input. Please enter a valid town\n";
+        cerr << "Invalid town. Please enter a valid town.\n";
         cout << "Town: ";
         getline(cin, town);
         town = capitaliseFirstLetter(town);
-
     }
     cout << "City: ";
     string city;
     getline(cin, city);
     city = capitaliseFirstLetter(city);
     while (!isValidString(city)) {
-        cerr << "Invalid input. Please enter a valid city\n";
+        cout << "Invalid city. Please enter a valid city.\n";
         cout << "City: ";
         getline(cin, city);
         city = capitaliseFirstLetter(city);
@@ -1513,385 +790,322 @@ void openSaveLiteAccount() {
     cout << "Postal Code: ";
     string postalCode;
     getline(cin, postalCode);
+    postalCode = capitaliseFirstLetter(postalCode);
     while (!isValidPostalCode(postalCode)) {
-        cerr << "Invalid input. Please enter a valid postal code\n";
+        cout << "Invalid postal code. Please enter a valid postal code.\n";
         cout << "Postal Code: ";
         getline(cin, postalCode);
+        postalCode = capitaliseFirstLetter(postalCode);
     }
     cout << "Province: ";
     string province;
     getline(cin, province);
     province = capitaliseFirstLetter(province);
     while (!isValidProvince(province)) {
-        cerr << "Invalid input. Please enter a valid province (Eastern Cape, Free State, Gauteng, KwaZulu-Natal, Limpopo, Mpumalanga, Northern Cape, North East, North West, Western Cape)\n";
+        cout << "Invalid province. Please enter a valid province.\n";
         cout << "Province: ";
         getline(cin, province);
         province = capitaliseFirstLetter(province);
     }
-    cout << "Save-Lite account for " << firstName << " " << lastName << " opened successfully.\n";
-    saveClientDetails(Client{
-        title, 
-        firstName, 
-        middleName, 
-        lastName, 
-        gender, 
-        age, 
-        dateOfBirth, 
-        idNumber, 
-        phoneNumber, 
-        emailAddress, 
-        maritalStatus, 
-        occupation, 
-        nationality, 
-        houseNumber, 
-        streetName, 
-        town, 
-        city, 
-        postalCode, 
-        province});
+        Client client{
+        title,
+        firstName,
+        middleName,
+        lastName,
+        gender,
+        age,
+        dateOfBirth,
+        idNumber,
+        phoneNumber,
+        emailAddress,
+        maritalStatus,
+        spouseFirstName,
+        spouseLastName,
+        spousePhoneNumber,
+        occupation,
+        nationality,
+        houseNumber,
+        streetName,
+        town,
+        city,
+        postalCode,
+        province,
+        "",
+        "",
+        "",
+        ""
+    };
+    allocateCard(client);
+    saveClientDetails(client);
     cout << "Client details saved successfully.\n";
 }
 
-// Function for savings account
+// Function to open a savelite account
+void openSaveLiteAccount() {
+    cout << "SaveLite Account\n";
+    collectClientDetails();
+}
+// Function to open a savings account
+void openSavingsAccount() {
+    cout << "Savings Account\n";
+    collectClientDetails();
+}
+// Function to open a student account
+void openStudentAccount() {
+    cout << "Student Account\n";
+    collectClientDetails();
+}
+// Function for student account
+void studentAccount() {
+    cout << "Student Account\n";
+    cout << "-----------------------------------------\n";
+    cout << "1. Deposit\n";
+    cout << "2. Withdraw\n";
+    cout << "3. Check Balance\n";
+    cout << "4. Open Student Account\n";
+    cout << "5. View Client Details\n";
+    cout << "6. Update Client Details\n";
+    cout << "7. Delete Client Details\n";
+    cout << "8. Search Database\n";
+    cout << "9. Show Accounts\n";
+    cout << "0. Back\n";
+    cout << "Please make a selection: ";
+    int choice;
+    cin >> choice;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    while (cin.fail() || choice < 0 || choice > 9) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input.\n";
+        cout << "1. Deposit\n";
+        cout << "2. Withdraw\n";
+        cout << "3. Check Balance\n";
+        cout << "4. Open Student Account\n";
+        cout << "5. View Client Details\n";
+        cout << "6. Update Client Details\n";
+        cout << "7. Delete Client Details\n";
+        cout << "8. Search Database\n";
+        cout << "9. Show Accounts\n";
+        cout << "0. Back\n";
+        cout << "Please make a selection: ";
+        cin >> choice;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    if (choice == 1) {
+        //deposit();
+    } else if (choice == 2) {
+        //withdraw();
+    } else if (choice == 3) {
+        //checkBalance();
+    } else if (choice == 4) {
+        openStudentAccount();
+    } else if (choice == 5) {
+        //viewClientDetails();
+    } else if (choice == 6) {
+        updateClientDetails();
+    } else if (choice == 7) {
+        //deleteClientDetails();
+    } else if (choice == 8) {
+        //searchDatabase();
+    } else if (choice == 9) {
+        //showAccounts();
+    } else if (choice == 0) {
+        return;
+    }
+}
+// Function for SaveLite Account
+void saveLiteAccount() {
+    cout << "SaveLite Account\n";
+    cout << "-----------------------------------------\n";
+    cout << "1. Deposit\n";
+    cout << "2. Withdraw\n";
+    cout << "3. Check Balance\n";
+    cout << "4. Open SaveLite Account\n";
+    cout << "5. View Client Details\n";
+    cout << "6. Update Client Details\n";
+    cout << "7. Delete Client Details\n";
+    cout << "8. Search Database\n";
+    cout << "9. Show Accounts\n";
+    cout << "0. Back\n";
+    cout << "Please make a selection: ";
+    int choice;
+    cin >> choice;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    while (cin.fail() || choice < 0 || choice > 9) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input.\n";
+        cout << "1. Deposit\n";
+        cout << "2. Withdraw\n";
+        cout << "3. Check Balance\n";
+        cout << "4. Open SaveLite Account\n";
+        cout << "5. View Client Details\n";
+        cout << "6. Update Client Details\n";
+        cout << "7. Delete Client Details\n";
+        cout << "8. Search Database\n";
+        cout << "9. Show Accounts\n";
+        cout << "0. Back\n";
+        cout << "Please make a selection: ";
+        cin >> choice;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    if (choice == 1) {
+        
+        //deposit(client);
+    } else if (choice == 2) {
+        //withdraw(client);
+    } else if (choice == 3) {
+        //checkBalance(client);
+    } else if (choice == 4) {
+        openSaveLiteAccount();
+    } else if (choice == 5) {
+        //viewClientDetails(client);
+    } else if (choice == 6) {
+        updateClientDetails();
+    } else if (choice == 7) {
+        //deleteClientDetails(client);
+    } else if (choice == 8) {
+        //searchDatabase(client);
+    } else if (choice == 9) {
+        //showAccounts(client);
+    } else if (choice == 0) {
+        return;
+    }
+}
+// Function for Savings Account
 void savingsAccount() {
     cout << "Savings Account\n";
-    cout << "1. Open a Savings Account.\n";
-    cout << "2. Balance Enquiry.\n";
-    cout << "3. Deposit.\n";
-    cout << "4. Withdraw.\n";
-    cout << "5. Quit.\n";
-    cout << "Please select an option: ";
+    cout << "-----------------------------------------\n";
+    cout << "1. Deposit\n";
+    cout << "2. Withdraw\n";
+    cout << "3. Check Balance\n";
+    cout << "4. Open Savings Account\n";
+    cout << "5. View Client Details\n";
+    cout << "6. Update Client Details\n";
+    cout << "7. Delete Client Details\n";
+    cout << "8. Search Database\n";
+    cout << "9. Show Accounts\n";
+    cout << "0. Back\n";
+    cout << "Please make a selection: ";
     int choice;
     cin >> choice;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 1 || choice > 5) {
+    while (cin.fail() || choice < 0 || choice > 9) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input.\n";
-        cout << "1. Open a Savings Account.\n";
-        cout << "2. Balance Enquiry.\n";
-        cout << "3. Deposit.\n";
-        cout << "4. Withdraw.\n";
-        cout << "5. Quit.\n";
-        cout << "Please select an option: ";
+        cout << "Invalid input.\n";
+        cout << "1. Deposit\n";
+        cout << "2. Withdraw\n";
+        cout << "3. Check Balance\n";
+        cout << "4. Open Savings Account\n";
+        cout << "5. View Client Details\n";
+        cout << "6. Update Client Details\n";
+        cout << "7. Delete Client Details\n";
+        cout << "8. Search Database\n";
+        cout << "9. Show Accounts\n";
+        cout << "0. Back\n";
+        cout << "Please make a selection: ";
         cin >> choice;
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    } if (choice == 1) {
+    }
+    if (choice == 1) {
+        //deposit(client);
+    } else if (choice == 2) {
+        //withdraw(client);
+    } else if (choice == 3) {
+        //checkBalance(client);
+    } else if (choice == 4) {
         openSavingsAccount();
-    } if (choice == 2) {
-        cout << "Balance Enquiry\n";
-    } if (choice == 3) {
-        cout << "Deposit\n";
-    } if (choice == 4) {
-        cout << "Withdraw\n";
-    } if (choice == 5) {
-        cout << "Exiting the program. Goodbye!\n";
-        exit(0);
+    } else if (choice == 5) {
+        //viewClientDetails(client);
+    } else if (choice == 6) {
+        updateClientDetails();
+    } else if (choice == 7) {
+        //deleteClientDetails(client);
+    } else if (choice == 8) {
+        //searchDatabase(client);
+    } else if (choice == 9) {
+        //showAccounts(client);
+    } else if (choice == 0) {
+        return;
     }
 }
-// Function for save lite account
-void saveLiteAccount() {
-    cout << "Save Lite Account\n";
-    cout << "1. Open a Save Lite Account.\n";
-    cout << "2. Balance Enquiry.\n";
-    cout << "3. Deposit.\n";
-    cout << "4. Withdraw.\n";
-    cout << "5. Quit.\n";
-    cout << "Please select an option: ";
-    int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 1 || choice > 5) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input.\n";
-        cout << "1. Open a Save Lite Account.\n";
-        cout << "2. Balance Enquiry.\n";
-        cout << "3. Deposit.\n";
-        cout << "4. Withdraw.\n";
-        cout << "5. Quit.\n";
-        cout << "Please select an option: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    } if (choice == 1) {
-        openSaveLiteAccount();
-    } if (choice == 2) {
-        cout << "Balance Enquiry\n";
-    } if (choice == 3) {
-        cout << "Deposit\n";
-    } if (choice == 4) {
-        cout << "Withdraw\n";
-    } if (choice == 5) {
-        cout << "Exiting the program. Goodbye!\n";
-        exit(0);
-    }
-}
-
-// Function to show personal accounts
+// Function for personal accounts
 void personalAccounts() {
-    cout << "Personal Accounts\n";
-    cout << "1. Savings Account.\n";
-    cout << "2. Save Lite Account.\n";
-    cout << "3. Student Account.\n";
-    cout << "4. Current Account.\n";
-    cout << "5. Cheque Account.\n";
-    cout << "6. Gold Account.\n";
-    cout << "7. Platinum Account.\n";
-    cout << "8. Quit.\n";
-    cout << "Please select an account: ";
+    cout << "1. Savings Account\n";
+    cout << "2. SaveLite Account\n";
+    cout << "3. Student Account\n";
+    cout << "0. Back\n";
+    cout << "Please make a selection: ";
     int choice;
     cin >> choice;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 1 || choice > 8) {
+    while (cin.fail() || choice < 0 || choice > 3) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input.\n";
+        cout << "Invalid input.\n";
+        cout << "1. Savings Account\n";
+        cout << "2. SaveLite Account\n";
+        cout << "3. Student Account\n";
+        cout << "0. Back\n";
+        cout << "Please make a selection: ";
         cin >> choice;
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    } if (choice == 1) {
+    }
+    if (choice == 1) {
         savingsAccount();
-    } if (choice == 2) {
+    } else if (choice == 2) {
         saveLiteAccount();
-    } if (choice == 3) {
+    } else if (choice == 3) {
         studentAccount();
-    } if (choice == 4) {
-        //currentAccount();
-    } if (choice == 5) {
-        cout << "Cheque Account\n";
-    } if (choice == 6) {
-        cout << "Gold Account\n";
-    } if (choice == 7) {
-        cout << "Platinum Account\n";
-    } if (choice == 8) {
-        cout << "Exiting the program. Goodbye!\n";
-        exit(0);
-    }
-    }
-// Function to show business accounts
-void businessAccounts() {
-    cout << "Business Accounts\n";
-    cout << "1. Micro Business Account.\n";
-    cout << "2. Small Business Account.\n";
-    cout << "3. Medium Business Account.\n";
-    cout << "4. Large Business Account.\n";
-    cout << "5. Merchant Account.\n";
-    cout << "6. Corporate Account.\n";
-    cout << "7. Master merchant Account.\n";
-    cout << "8. Marcopolo Account.\n";
-    cout << "9. Globalist Account.\n";
-    cout << "10. Quit.\n";
-    cout << "Please select an account: ";
-    int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 1 || choice > 10) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input.\n";
-        cout << "1. Micro Business Account.\n";
-        cout << "2. Small Business Account.\n";
-        cout << "3. Medium Business Account.\n";
-        cout << "4. Large Business Account.\n";
-        cout << "5. Merchant Account.\n";
-        cout << "6. Corporate Account.\n";
-        cout << "7. Master merchant Account.\n";
-        cout << "8. Marcopolo Account.\n";
-        cout << "9. Globalist Account.\n";
-        cout << "10. Quit.\n";
-        cout << "Please select an account: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    } if (choice == 1) {
-        cout << "Micro Business Account\n";
-    } if (choice == 2) {
-        cout << "Small Business Account\n";
-    } if (choice == 3) {
-        cout << "Medium Business Account\n";
-    } if (choice == 4) {
-        cout << "Large Business Account\n";
-    } if (choice == 5) {
-        cout << "Merchant Account\n";
-    } if (choice == 6) {
-        cout << "Corporate Account\n";
-    } if (choice == 7) {
-        cout << "Master merchant Account\n";
-    } if (choice == 8) {
-        cout << "Marcopolo Account\n";
-    } if (choice == 9) {
-        cout << "Globalist Account\n";
-    } if (choice == 10) {
-        cout << "Exiting the program. Goodbye!\n";
-        exit(0);
+    } else if (choice == 0) {
+        return;
     }
 }
-
-
-// Function to show accounts
-void showAccounts() {
-    cout << "Accounts\n";
-    cout << "1. Personal Accounts.\n";
-    cout << "2. Business Accounts.\n";
-    cout << "3. Quit.\n";
-    cout << "Please select an account type: ";
-    int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 1 || choice > 3) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cerr << "Invalid input. \n";
-        cout << "1. Personal Accounts.\n";
-        cout << "2. Business Accounts.\n";
-        cout << "3. Quit.\n";
-        cout << "Please select an account type: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    } if (choice == 1) {
-        personalAccounts();
-    } if (choice == 2) {
-        businessAccounts();
-    } else {
-        exit(0);
-    }
-}
-// Function to delete a client from the database
-void deleteClientDetails() {
-     cout << "Enter user ID number to delete details: ";
-            string identity;
-            getline(cin, identity);
-
-            ifstream inFile("users.txt");
-            if (!inFile.good()) {
-                cerr << "Error opening file." << "\n";
-                return;
-            }
-
-            ofstream tempFile("temp.txt");
-            if (!tempFile.good()) {
-                cerr << "Error opening temporary file.\n";
-                inFile.close();
-                return;
-            }
-
-            string line;
-            bool found = false;
-            std::vector<std::string> record;
-
-            auto flush_record = [&](bool write){
-                if (write) {
-                    for (const auto& l : record) tempFile << l << "\n";
-                    tempFile << "-----------------------------------------\n";
-                }
-                record.clear();
-            };
-
-            while (getline(inFile, line)) {
-                if (line == "-----------------------------------------") {
-                    bool hasId = false;
-                    for (const auto& l : record) {
-                        if (l.find("ID Number: " + identity) != string::npos) {
-                            hasId = true;
-                            break;
-                        }
-                    }
-                    if (hasId) {
-                        found = true; // do not write this record (delete it)
-                        flush_record(false);
-                    } else {
-                        flush_record(true);
-                    }
-                } else {
-                    record.push_back(line);
-                }
-            }
-
-            // Handle last record if file doesn't end with separator
-            if (!record.empty()) {
-                bool hasId = false;
-                for (const auto& l : record) {
-                    if (l.find("ID Number: " + identity) != string::npos) {
-                        hasId = true;
-                        break;
-                    }
-                }
-                if (hasId) {
-                    found = true; // drop it
-                    flush_record(false);
-                } else {
-                    flush_record(true);
-                }
-            }
-
-            inFile.close();
-            tempFile.close();
-
-            if (found) {
-                remove("users.txt");
-                rename("temp.txt", "users.txt");
-                cout << "User details deleted successfully.\n";
-            } else {
-                remove("temp.txt");
-                cerr << "User not found.\n";
-            }
-        }
-
-// Function for adding color to text
-void addColor(string text, string color) {
-    cout << "\x1B[" << color << "m" << text << "\x1B[0m\n";
-    cout << "\n";
-}
-// Main function
+//Main function
 int main() {
-    cout << "Welcome to the Manzini City Bank\n";
-    cout << "How can we assist you today?\n";
-    createClientDatabaseFile();
-    
+    cout << "Welcome to Manzini City Bank\n";
     while (true) {
-        cout << "1. Accounts\n";
-        cout << "2. Investments\n";
-        cout << "3. Credit\n";
-        cout << "4. View Client Details\n";
-        cout << "5. Update Client Details\n";
-        cout << "6. Delete Client Details\n";
-        cout << "7. Quit\n";
-        cout << "Please select an option: ";
-        int choice;
+    createClientDatabaseFile();    
+    cout << "1. Personal Accounts\n";
+    cout << "2. Business Accounts\n";
+    cout << "3. Personal Loans\n";
+    cout << "4. Business Loans\n";
+    cout << "5. Investments\n";
+    cout << "0. Exit\n";
+    cout << "Please make a selection: ";
+    int choice;
+    cin >> choice;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    while (cin.fail() || choice < 0 || choice > 5) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input.\n";
+        cout << "1. Personal Accounts\n";
+        cout << "2. Business Accounts\n";
+        cout << "3. Personal Loans\n";
+        cout << "4. Business Loans\n";
+        cout << "5. Investments\n";
+        cout << "0. Exit\n";
+        cout << "Please make a selection: ";
         cin >> choice;
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        while (cin.fail() || choice < 1 || choice > 7) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cerr << "Invalid input.\n";
-            cout << "1. Accounts\n";
-            cout << "2. Investments\n";
-            cout << "3. Credit\n";
-            cout << "4. View Client Details\n";
-            cout << "5. Update Client Details\n";
-            cout << "6. Delete Client Details\n";
-            cout << "7. Quit\n";
-            cout << "Please select an option: ";
-            cin >> choice;
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        }
-        if (choice == 1) {
-            showAccounts();
-        } if (choice == 2) {
-            investments();
-        } if (choice == 3) {
-            credit();
-        } if (choice == 4) {
-            viewClientDetails();
-        } if (choice == 5) {
-            updateClientDetails();
-        } if (choice == 6) {
-            deleteClientDetails();
-        } if (choice == 7) {
-            cout << "Exiting the program. Goodbye!" << endl;
-            exit(0);
-        }
+    }
+    if (choice == 1) {
+        personalAccounts();
+    } else if (choice == 2) {
+        //businessAccounts(client);
+    } else if (choice == 3) {
+        //personalLoans(client);
+    } else if (choice == 4) {
+        //businessLoans(client);
+    } else if (choice == 5) {
+        //investments(client);
+    } else if (choice == 0) {
+        cout << "Closing the program. Goodbye!\n";
+        exit(0);
+    }
+    
     }
     return 0;
 }
-
-
-
