@@ -5,51 +5,36 @@
 #include <vector>
 #include <string>
 #include <limits>
-using std::vector;
-using std::ios;
-using std::numeric_limits;
-using std::streamsize;
-using std::fstream;
-using std::ifstream;
-using std::ofstream;
-using std::string;
-using std::toupper;
-using std::isalpha;
-using std::isspace;
-using std::tolower;
-using std::cout;
-using std::cin;
-using std::getline;
-using std::cerr;
+
 
 class Client{
 public:
-    string title;
-    string firstName;
-    string middleName;
-    string lastName;
-    string gender;
+    std::string title;
+    std::string firstName;
+    std::string middleName;
+    std::string lastName;
+    std::string gender;
     int age;
-    string dateOfBirth;
-    string idNumber;
-    string phoneNumber;
-    string emailAddress;
-    string maritalStatus;
-    string spouseFirstName;
-    string spouseLastName;
-    string spousePhoneNumber;
-    string occupation;
-    string nationality;
-    string houseNumber;
-    string streetName;
-    string town;
-    string city;
-    string postalCode;
-    string province;
-    string cardNumber;
-    string accountNumber;
-    string cvvNumber;
-    string pinNumber;
+    std::string dateOfBirth;
+    std::string idNumber;
+    std::string phoneNumber;
+    std::string emailAddress;
+    std::string maritalStatus;
+    std::string spouseFirstName;
+    std::string spouseLastName;
+    std::string spousePhoneNumber;
+    std::string occupation;
+    std::string nationality;
+    std::string houseNumber;
+    std::string streetName;
+    std::string town;
+    std::string city;
+    std::string postalCode;
+    std::string province;
+    std::string cardNumber;
+    std::string accountNumber;
+    std::string cvvNumber;
+    std::string pinNumber;
 };
 // Prototype of functions
 void createClientDatabaseFile();
@@ -70,15 +55,15 @@ void personalAccounts();
 void updateClientDetails();
 void allocateCard();
 //void deleteClientDetails(Client& client);
-// The first letter of a string is capitalised
-string capitaliseFirstLetter(const string& input) {
+// The first letter of a std::string is capitalised
+std::string capitaliseFirstLetter(const std::string& input) {
     if (input.empty()) {
         return input;
     }
-    string result = input;
-    result[0] = toupper(result[0]);
+    std::string result = input;
+    result[0] = std::toupper(result[0]);
     for (size_t i = 1; i < result.length(); ++i) {
-        result[i] = tolower(result[i]);
+        result[i] = std::tolower(result[i]);
     }
     return result;
 }
@@ -89,122 +74,122 @@ string capitaliseFirstLetter(const string& input) {
 #define BLUE "\x1b[34m"
 #define RESET "\x1b[0m"
 // Helper functions
-bool isValidTitle(const string& title) {
+bool isValidTitle(const std::string& title) {
     if (title != "Mr" && title != "Ms" && title != "Miss" && title != "Mrs" && title != "Dr" && title != "Prof") {
         return false;
     }
     return true;
 }
-bool isValidString(const string& input) {
+bool isValidString(const std::string& input) {
     for (unsigned char c : input) {
-        if (!isalpha(c) && !isspace(c)) {
+        if (!std::isalpha(c) && !std::isspace(c)) {
             return false;
         }
     }
     return true;
 }
-bool isValidGender(const string& gender) {
+bool isValidGender(const std::string& gender) {
     if (gender != "Male" && gender != "Female" && gender != "Other") {
         return false;
     }
     return true;
 }
 bool isValidAge(int age) {
-    if (cin.fail() ||age < 0 || age > 150) {
+    if (std::cin.fail() ||age < 0 || age > 150) {
         return false;
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
     return true;
 }
-bool isValidDateOfBirth(const string& dateOfBirth) {
-    if (dateOfBirth.length() != 10 || dateOfBirth[2] != '/' || dateOfBirth[5] != '/' || dateOfBirth.find_first_not_of("0123456789/") != string::npos) {
-        return false;
-    }
-    return true;
-}
-bool isValidIdNumber(const string& idNumber) {
-    if (idNumber.length() != 13 || idNumber.find_first_not_of("0123456789") != string::npos) {
+bool isValidDateOfBirth(const std::string& dateOfBirth) {
+    if (dateOfBirth.length() != 10 || dateOfBirth[2] != '/' || dateOfBirth[5] != '/' || dateOfBirth.find_first_not_of("0123456789/") != std::string::npos) {
         return false;
     }
     return true;
 }
-bool isValidMaritalStatus(const string& maritalStatus) {
+bool isValidIdNumber(const std::string& idNumber) {
+    if (idNumber.length() != 13 || idNumber.find_first_not_of("0123456789") != std::string::npos) {
+        return false;
+    }
+    return true;
+}
+bool isValidMaritalStatus(const std::string& maritalStatus) {
     if (maritalStatus != "Single" && maritalStatus != "Married" && maritalStatus != "Divorced" && maritalStatus != "Widowed" && maritalStatus != "Separated") {
         return false;
     }
     return true;
 }
-bool isValidPhoneNumber(const string& phoneNumber) {
-    if (phoneNumber.length() != 10 || phoneNumber[0] != '0' || phoneNumber.find_first_not_of("0123456789") != string::npos) {
+bool isValidPhoneNumber(const std::string& phoneNumber) {
+    if (phoneNumber.length() != 10 || phoneNumber[0] != '0' || phoneNumber.find_first_not_of("0123456789") != std::string::npos) {
         return false;
     }
     return true;
 }
-bool isValidEmailAddress(const string& emailAddress) {
-    if (emailAddress.find('@') == string::npos || emailAddress.find('.') == string::npos) {
+bool isValidEmailAddress(const std::string& emailAddress) {
+    if (emailAddress.find('@') == std::string::npos || emailAddress.find('.') == std::string::npos) {
         return false;
     }
     return true;
 }
-bool isValidProvince(const string& province) {
+bool isValidProvince(const std::string& province) {
     if (province != "Eastern cape" && province != "Free state" && province != "Gauteng" && province != "Mpumalanga" && province != "Kwazulu-natal" && province != "Northern cape" && province != "North west" && province != "Western cape" && province != "Limpopo") {
         return false;
     }
     return true;
 }
-bool isValidPostalCode(const string& postalCode) {
-    if (postalCode.length() != 4 || postalCode.find_first_not_of("0123456789") != string::npos) {
+bool isValidPostalCode(const std::string& postalCode) {
+    if (postalCode.length() != 4 || postalCode.find_first_not_of("0123456789") != std::string::npos) {
         return false;
     }
     return true;
 }
-bool isValidCardNumber(const string& cardNumber) {
-    if (cardNumber.length() != 16 || cardNumber.find_first_not_of("0123456789") != string::npos) {
+bool isValidCardNumber(const std::string& cardNumber) {
+    if (cardNumber.length() != 16 || cardNumber.find_first_not_of("0123456789") != std::string::npos) {
         return false;
     }
     return true;
 }
-bool isValidAccountNumber(const string& accountNumber) {
-    if (accountNumber.length() != 10 || accountNumber.find_first_not_of("0123456789") != string::npos) {
+bool isValidAccountNumber(const std::string& accountNumber) {
+    if (accountNumber.length() != 10 || accountNumber.find_first_not_of("0123456789") != std::string::npos) {
         return false;
     }
     return true;
 }
-bool isValidCVVNumber(const string& cvvNumber) {
-    if (cvvNumber.length() != 3 || cvvNumber.find_first_not_of("0123456789") != string::npos) {
+bool isValidCVVNumber(const std::string& cvvNumber) {
+    if (cvvNumber.length() != 3 || cvvNumber.find_first_not_of("0123456789") != std::string::npos) {
         return false;
     }
     return true;
 }
-bool isValidPinNumber(const string& pinNumber) {
-    if (pinNumber.length() != 4 || pinNumber.find_first_not_of("0123456789") != string::npos) {
+bool isValidPinNumber(const std::string& pinNumber) {
+    if (pinNumber.length() != 4 || pinNumber.find_first_not_of("0123456789") != std::string::npos) {
         return false;
     }
     return true;
 }
 // Function to allocate a card to the client
 void allocateCard(Client& client) {
-    cout << "Creating a card for the client...\n";
+    std::cout << "Creating a card for the client...\n";
     // The client is allocated a unique 16 digit card number, a 10 digit account number and three digit CVV number. The client is also allocated a 5 digit pin number. The card is then printed to the console and saved to the database.
-    string cardNumber = "1234567890123456";
-    string accountNumber = "1234567890";
-    string cvvNumber = "123";
-    string pinNumber = "1234";
+    std::string cardNumber = "1234567890123456";
+    std::string accountNumber = "1234567890";
+    std::string cvvNumber = "123";
+    std::string pinNumber = "1234";
     client.cardNumber = cardNumber;
     client.accountNumber = accountNumber;
     client.cvvNumber = cvvNumber;
     client.pinNumber = pinNumber;
-    cout << "Card Number: " << cardNumber << "\n";
-    cout << "Account Number: " << accountNumber << "\n";
-    cout << "CVV Number: " << cvvNumber << "\n";
-    cout << "Pin Number: " << pinNumber << "\n";
-    cout << "Card created successfully.\n";
-    cout << "-----------------------------------------\n";
+    std::cout << "Card Number: " << cardNumber << "\n";
+    std::cout << "Account Number: " << accountNumber << "\n";
+    std::cout << "CVV Number: " << cvvNumber << "\n";
+    std::cout << "Pin Number: " << pinNumber << "\n";
+    std::cout << "Card created successfully.\n";
+    std::cout << "-----------------------------------------\n";
     // The card is saved to the database
-    ofstream cardFile("cards.txt", ios::app);
+    std::ofstream cardFile("cards.txt", std::ios::app);
     if (!cardFile.is_open()) {
-        cerr << "Error opening card file.\n";
+        std::cerr << "Error opening card file.\n";
         return;
     }
     cardFile << "Card Number: " << cardNumber << "\n";
@@ -216,9 +201,9 @@ void allocateCard(Client& client) {
 }
 // Function to save client details to the database
 void saveClientDetails(const Client& client) {
-    ofstream userFile("users.txt", ios::app);
+    std::ofstream userFile("users.txt", std::ios::app);
     if (!userFile.is_open()) {
-        cerr << "Error opening user file.\n";
+        std::cerr << "Error opening user file.\n";
         return;
     }
     userFile << "Title: " << client.title << "\n";
@@ -254,558 +239,1038 @@ void saveClientDetails(const Client& client) {
 }
 // Function to create a client database file if it doesn't exist
 void createClientDatabaseFile() {
-    fstream file("users.txt", ios::in);
+    std::fstream file("users.txt", std::ios::in);
     if (!file) {
-        cout << "Client database file not found. Creating new file.\n";
-        ofstream outFile("users.txt");
+        std::cout << "Client database file not found. Creating new file.\n";
+        std::ofstream outFile("users.txt");
         if (!outFile) {
-            cerr << "Error creating file.\n";
+            std::cerr << "Error creating file.\n";
             return;
         }
         outFile.close();
-        cout << "Client database file created successfully.\n";
+        std::cout << "Client database file created successfully.\n";
     } else {
-        cout << "Client database file found.\n";
+        std::cout << "Client database file found.\n";
         file.close();
     }
 }
 // Function to update client details in the database
-void updateClientDetails() {
-    cout << "Updating client details...\n";
-    cout << "Enter the ID number of the client to update: ";
-    string idNumber;
-    getline(cin, idNumber);
-    if (!isValidIdNumber(idNumber)) {
-        cout << "Invalid ID number. Please enter a valid ID number.\n";
-        return;
-    }
-    ifstream userFile("users.txt");
-    if (!userFile.is_open()) {
-        cerr << "Error opening user file.\n";
-        return;
-    }
-    ofstream tempFile("temp.txt");
-    if (!tempFile.is_open()) {
-        cerr << "Error opening temporary file.\n";
-        userFile.close();
-        return;
-    }
-    string line;
-    bool found = false;
-    bool skipRecord = false;
+// Parse a Client record (list of lines) into a Client object
+Client parseClient(const std::vector<std::string>& record) {
+    Client c;
+    for (const auto& line : record) {
+        size_t colonPos = line.find(": ");
+        if (colonPos == std::string::npos) {
+            continue;
+        }
+        std::string key = line.substr(0, colonPos);
+        std::string value = line.substr(colonPos + 2);
 
-    while (getline(userFile, line)) {
-        if (line.find("ID Number: " + idNumber) != string::npos) {
-            found = true;
-            skipRecord = true;
-            cout << "Client found. Enter new details:\n";
-            Client client;
-            client.idNumber = idNumber;
-            cout << "Title: ";
-            getline(cin, client.title);
-            client.title = capitaliseFirstLetter(client.title);
-            while (!isValidTitle(client.title)) {
-                cout << "Invalid title. Please enter a valid title (Mr, Ms, Miss, Mrs, Dr, Prof)\n";
-                cout << "Title: ";
-                getline(cin, client.title);
-                client.title = capitaliseFirstLetter(client.title);
+        if (key == "Title") c.title = value;
+        else if (key == "First Name") c.firstName = value;
+        else if (key == "Middle Name") c.middleName = value;
+        else if (key == "Last Name") c.lastName = value;
+        else if (key == "Gender") c.gender = value;
+        else if (key == "Age") {
+            try {
+                c.age = std::stoi(value);
+            } catch (...) {
+                c.age = 0;
             }
-            cout << "First Name: ";
-            getline(cin, client.firstName);
-            client.firstName = capitaliseFirstLetter(client.firstName);
-            while (!isValidString(client.firstName)) {
-                cout << "Invalid name. Please enter a valid name.\n";
-                cout << "First Name: ";
-                getline(cin, client.firstName);
-                client.firstName = capitaliseFirstLetter(client.firstName);
-            }
-            cout << "Middle Name: ";
-            getline(cin, client.middleName);
-            client.middleName = capitaliseFirstLetter(client.middleName);
-            while (!isValidString(client.middleName)) {
-                if (client.middleName.empty()) {
-                    break;
-                }
-                cout << "Invalid name. Please enter a valid name.\n";
-                cout << "Middle Name: ";
-                getline(cin, client.middleName);
-                client.middleName = capitaliseFirstLetter(client.middleName);
-            }
-            cout << "Last Name: ";
-            getline(cin, client.lastName);
-            client.lastName = capitaliseFirstLetter(client.lastName);
-            while (!isValidString(client.lastName)) {
-                cout << "Invalid name. Please enter a valid name.\n";
-                cout << "Last Name: ";
-                getline(cin, client.lastName);
-                client.lastName = capitaliseFirstLetter(client.lastName);
-            }
-            cout << "Gender: ";
-            getline(cin, client.gender);
-            client.gender = capitaliseFirstLetter(client.gender);
-            while (!isValidGender(client.gender)) {
-                cout << "Invalid gender. Please enter a valid gender (Male, Female, Other).\n";
-                cout << "Gender: ";
-                getline(cin, client.gender);
-                client.gender = capitaliseFirstLetter(client.gender);
-            }
-            cout << "Age: ";
-            cin >> client.age;
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            while (!isValidAge(client.age)) {
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                cout << "Invalid age. Please enter a valid age.\n";
-                cout << "Age: ";
-                cin >> client.age;
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            }
-            cout << "Date of Birth: ";
-            getline(cin, client.dateOfBirth);
-            while (!isValidDateOfBirth(client.dateOfBirth)) {
-                cout << "Invalid date of birth. Please enter a valid date of birth in the format dd/mm/yyyy.\n";
-                cout << "Date of Birth: ";
-                getline(cin, client.dateOfBirth);
-            }
-            cout << "Phone Number: ";
-            getline(cin, client.phoneNumber);
-            while (!isValidPhoneNumber(client.phoneNumber)) {
-                if (client.phoneNumber.empty()) {
-                    break;
-                }
-                cout << "Invalid phone number. Please enter a valid phone number.\n";
-                cout << "Phone Number: ";
-                getline(cin, client.phoneNumber);
-            }
-            cout << "Email Address: ";
-            getline(cin, client.emailAddress);
-            while (!isValidEmailAddress(client.emailAddress)) {
-                if (client.emailAddress.empty()) {
-                    break;
-                }
-                cout << "Invalid email address. Please enter a valid email address.\n";
-                cout << "Email Address: ";
-                getline(cin, client.emailAddress);
-            }
-            cout << "Marital Status: ";
-            getline(cin, client.maritalStatus);
-            client.maritalStatus = capitaliseFirstLetter(client.maritalStatus);
-            while (!isValidMaritalStatus(client.maritalStatus)) {
-                cout << "Invalid marital status. Please enter a valid marital status (Single, Married, Divorced, Widowed, Separated).\n";
-                cout << "Marital Status: ";
-                getline(cin, client.maritalStatus);
-                client.maritalStatus = capitaliseFirstLetter(client.maritalStatus);
-            }
-            if (client.maritalStatus == "Married") {
-                cout << "Spouse First Name: ";
-                getline(cin, client.spouseFirstName);
-                client.spouseFirstName = capitaliseFirstLetter(client.spouseFirstName);
-                while (!isValidString(client.spouseFirstName)) {
-                    cout << "Invalid spouse first name. Please enter a valid spouse first name.\n";
-                    cout << "Spouse First Name: ";
-                    getline(cin, client.spouseFirstName);
-                    client.spouseFirstName = capitaliseFirstLetter(client.spouseFirstName);
-                }
-                cout << "Spouse Last Name: ";
-                getline(cin, client.spouseLastName);
-                client.spouseLastName = capitaliseFirstLetter(client.spouseLastName);
-                while (!isValidString(client.spouseLastName)) {
-                    cout << "Invalid spouse last name. Please enter a valid spouse last name.\n";
-                    cout << "Spouse Last Name: ";
-                    getline(cin, client.spouseLastName);
-                    client.spouseLastName = capitaliseFirstLetter(client.spouseLastName);
-                }
-                cout << "Spouse Phone Number: ";
-                getline(cin, client.spousePhoneNumber);
-                while (!isValidPhoneNumber(client.spousePhoneNumber)) {
-                    cout << "Invalid spouse phone number. Please enter a valid spouse phone number.\n";
-                    cout << "Spouse Phone Number: ";
-                    getline(cin, client.spousePhoneNumber);
-                }
-            }
-            cout << "Occupation: ";
-            getline(cin, client.occupation);
-            client.occupation = capitaliseFirstLetter(client.occupation);
-            while (!isValidString(client.occupation)) {
-                cout << "Invalid occupation. Please enter a valid occupation.\n";
-                cout << "Occupation: ";
-                getline(cin, client.occupation);
-                client.occupation = capitaliseFirstLetter(client.occupation);
-            }
-            cout << "Nationality: ";
-            getline(cin, client.nationality);
-            client.nationality = capitaliseFirstLetter(client.nationality);
-            while (!isValidString(client.nationality)) {
-                cout << "Invalid nationality. Please enter a valid nationality.\n";
-                cout << "Nationality: ";
-                getline(cin, client.nationality);
-                client.nationality = capitaliseFirstLetter(client.nationality);
-            }
-            cout << "House Number: ";
-            getline(cin, client.houseNumber);
-            while (client.houseNumber.empty()) {
-                cout << "Invalid house number. Please enter a valid house number.\n";
-                cout << "House Number: ";
-                getline(cin, client.houseNumber);
-            }
-            cout << "Street Name: ";
-            getline(cin, client.streetName);
-            client.streetName = capitaliseFirstLetter(client.streetName);
-            while (client.streetName.empty()) {
-                cout << "Invalid street name. Please enter a valid street name.\n";
-                cout << "Street Name: ";
-                getline(cin, client.streetName);
-                client.streetName = capitaliseFirstLetter(client.streetName);
-            }
-            cout << "Town: ";
-            getline(cin, client.town);
-            client.town = capitaliseFirstLetter(client.town);
-            while (!isValidString(client.town)) {
-                cout << "Invalid town. Please enter a valid town.\n";
-                cout << "Town: ";
-                getline(cin, client.town);
-                client.town = capitaliseFirstLetter(client.town);
-            }
-            cout << "City: ";
-            getline(cin, client.city);
-            client.city = capitaliseFirstLetter(client.city);
-            while (!isValidString(client.city)) {
-                cout << "Invalid city. Please enter a valid city.\n";
-                cout << "City: ";
-                getline(cin, client.city);
-                client.city = capitaliseFirstLetter(client.city);
-            }
-            cout << "Postal Code: ";
-            getline(cin, client.postalCode);
-            while (!isValidPostalCode(client.postalCode)) {
-                cout << "Invalid postal code. Please enter a valid postal code.\n";
-                cout << "Postal Code: ";
-                getline(cin, client.postalCode);
-            }
-            cout << "Province: ";
-            getline(cin, client.province);
-            client.province = capitaliseFirstLetter(client.province);
-            while (!isValidProvince(client.province)) {
-                cout << "Invalid province. Please enter a valid province.\n";
-                cout << "Province: ";
-                getline(cin, client.province);
-                client.province = capitaliseFirstLetter(client.province);
-            }
-            cout << "Card Number: ";
-            getline(cin, client.cardNumber);
-            while (!isValidCardNumber(client.cardNumber)) {
-                cout << "Invalid card number. Please enter a valid card number.\n";
-                cout << "Card Number: ";
-                getline(cin, client.cardNumber);
-            }
-            cout << "Account Number: ";
-            getline(cin, client.accountNumber);
-            while (!isValidAccountNumber(client.accountNumber)) {
-                cout << "Invalid account number. Please enter a valid account number.\n";
-                cout << "Account Number: ";
-                getline(cin, client.accountNumber);
-            }
-            cout << "CVV Number: ";
-            getline(cin, client.cvvNumber);
-            while (!isValidCVVNumber(client.cvvNumber)) {
-                cout << "Invalid CVV number. Please enter a valid CVV number.\n";
-                cout << "CVV Number: ";
-                getline(cin, client.cvvNumber);
-            }
-            cout << "Pin Number: ";
-            getline(cin, client.pinNumber);
-            while (!isValidPinNumber(client.pinNumber)) {
-                cout << "Invalid pin number. Please enter a valid pin number.\n";
-                cout << "Pin Number: ";
-                getline(cin, client.pinNumber);
-            }
+        }
+        else if (key == "Date of Birth") c.dateOfBirth = value;
+        else if (key == "ID Number") c.idNumber = value;
+        else if (key == "Marital Status") c.maritalStatus = value;
+        else if (key == "Spouse First Name") c.spouseFirstName = value;
+        else if (key == "Spouse Last Name") c.spouseLastName = value;
+        else if (key == "Spouse Phone Number") c.spousePhoneNumber = value;
+        else if (key == "Occupation") c.occupation = value;
+        else if (key == "Nationality") c.nationality = value;
+        else if (key == "Phone Number") c.phoneNumber = value;
+        else if (key == "Email Address") c.emailAddress = value;
+        else if (key == "House Number") c.houseNumber = value;
+        else if (key == "Street Name") c.streetName = value;
+        else if (key == "Town") c.town = value;
+        else if (key == "City") c.city = value;
+        else if (key == "Postal Code") c.postalCode = value;
+        else if (key == "Province") c.province = value;
+        else if (key == "Card Number") c.cardNumber = value;
+        else if (key == "Account Number") c.accountNumber = value;
+        else if (key == "CVV Number") c.cvvNumber = value;
+        else if (key == "Pin Number") c.pinNumber = value;
+    }
+    return c;
+}
 
-            tempFile << "Title: " << client.title << "\n";
-            tempFile << "First Name: " << client.firstName << "\n";
-            tempFile << "Middle Name: " << client.middleName << "\n";
-            tempFile << "Last Name: " << client.lastName << "\n";
-            tempFile << "Gender: " << client.gender << "\n";
-            tempFile << "Age: " << client.age << "\n";
-            tempFile << "Date of Birth: " << client.dateOfBirth << "\n";
-            tempFile << "ID Number: " << client.idNumber << "\n";
-            tempFile << "Phone Number: " << client.phoneNumber << "\n";
-            tempFile << "Email Address: " << client.emailAddress << "\n";
-            tempFile << "Marital Status: " << client.maritalStatus << "\n";
-            if (client.maritalStatus == "Married") {
-                tempFile << "Spouse First Name: " << client.spouseFirstName << "\n";
-                tempFile << "Spouse Last Name: " << client.spouseLastName << "\n";
-                tempFile << "Spouse Phone Number: " << client.spousePhoneNumber << "\n";
+// Format a Client object into a list of lines representing a record
+std::vector<std::string> formatClientRecord(const Client& Client) {
+    std::vector<std::string> lines;
+    lines.push_back("Title: " + Client.title);
+    lines.push_back("First Name: " + Client.firstName);
+    lines.push_back("Middle Name: " + Client.middleName);
+    lines.push_back("Last Name: " + Client.lastName);
+    lines.push_back("Gender: " + Client.gender);
+    lines.push_back("Age: " + std::to_string(Client.age) + " years");
+    lines.push_back("Date of Birth: " + Client.dateOfBirth);
+    lines.push_back("ID Number: " + Client.idNumber);
+    lines.push_back("Marital Status: " + Client.maritalStatus);
+    if (Client.maritalStatus == "Married") {
+        lines.push_back("Spouse First Name: " + Client.spouseFirstName);
+        lines.push_back("Spouse Last Name: " + Client.spouseLastName);
+        lines.push_back("Spouse Phone Number: " + Client.spousePhoneNumber);
+    }
+    lines.push_back("Occupation: " + Client.occupation);
+    lines.push_back("Nationality: " + Client.nationality);
+    lines.push_back("Phone Number: " + Client.phoneNumber);
+    lines.push_back("Email Address: " + Client.emailAddress);
+    lines.push_back("House Number: " + Client.houseNumber);
+    lines.push_back("Street Name: " + Client.streetName);
+    lines.push_back("Town: " + Client.town);
+    lines.push_back("City: " + Client.city);
+    lines.push_back("Postal Code: " + Client.postalCode);
+    lines.push_back("Province: " + Client.province);
+    lines.push_back("Card Number: " + Client.cardNumber);
+    lines.push_back("Account Number: " + Client.accountNumber);
+    lines.push_back("CVV Number: " + Client.cvvNumber);
+    lines.push_back("Pin Number: " + Client.pinNumber);
+    lines.push_back("----------------------------------------");
+    return lines;
+}
+
+std::vector<std::vector<std::string>> readAllRecords(const std::string& filename) {
+    std::vector<std::vector<std::string>> records;
+    std::ifstream inFile(filename);
+    if (!inFile.good()) {
+        return records;
+    }
+    std::vector<std::string> currentRecord;
+    std::string line;
+    while (std::getline(inFile, line)) {
+        currentRecord.emplace_back(line);
+        if (line == "----------------------------------------") {
+            records.push_back(currentRecord);
+            currentRecord.clear();
+        }
+    }
+    if (!currentRecord.empty()) {
+        records.push_back(currentRecord);
+    }
+    inFile.close();
+    return records;
+}
+
+bool writeAllRecords(const std::string& filename, const std::vector<std::vector<std::string>>& records) {
+    std::ofstream outFile(filename);
+    if (!outFile.good()) {
+        return false;
+    }
+    for (const auto& rec : records) {
+        for (const auto& l : rec) {
+            outFile << l << "\n";
+        }
+    }
+    outFile.close();
+    return true;
+}
+
+int findClientRecordIndex(const std::vector<std::vector<std::string>>& records, const std::string& idNumber) {
+    if (idNumber.empty()) return -1;
+    for (size_t i = 0; i < records.size(); ++i) {
+        for (const auto& l : records[i]) {
+            if (l == "ID Number: " + idNumber || l.find("ID Number: " + idNumber) != std::string::npos) {
+                return static_cast<int>(i);
             }
-            tempFile << "Occupation: " << client.occupation << "\n";
-            tempFile << "Nationality: " << client.nationality << "\n";
-            tempFile << "House Number: " << client.houseNumber << "\n";
-            tempFile << "Street Name: " << client.streetName << "\n";
-            tempFile << "Town: " << client.town << "\n";
-            tempFile << "City: " << client.city << "\n";
-            tempFile << "Postal Code: " << client.postalCode << "\n";
-            tempFile << "Province: " << client.province << "\n";
-            tempFile << "Card Number: " << client.cardNumber << "\n";
-            tempFile << "Account Number: " << client.accountNumber << "\n";
-            tempFile << "CVV Number: " << client.cvvNumber << "\n";
-            tempFile << "Pin Number: " << client.pinNumber << "\n";
-            tempFile << "-----------------------------------------\n";
-            cout << "Client details saved successfully.\n";
+        }
+    }
+    return -1;
+}
+
+// Enum for Client fields
+enum class ClientField {
+    Title,
+    FirstName,
+    MiddleName,
+    LastName,
+    Gender,
+    Age,
+    DateOfBirth,
+    IdNumber,
+    MaritalStatus,
+    SpouseFirstName,
+    SpouseLastName,
+    SpousePhoneNumber,
+    Occupation,
+    Nationality,
+    PhoneNumber,
+    EmailAddress,
+    HouseNumber,
+    StreetName,
+    Town,
+    City,
+    PostalCode,
+    Province,
+    CardNumber,
+    AccountNumber,
+    CvvNumber,
+    PinNumber
+};
+
+struct FieldOption {
+    ClientField field;
+    std::string label;
+    std::string currentValue;
+};
+
+std::vector<FieldOption> getFieldOptions(const Client& c) {
+    std::vector<FieldOption> options;
+    options.push_back({ClientField::Title, "Title", c.title});
+    options.push_back({ClientField::FirstName, "First Name", c.firstName});
+    options.push_back({ClientField::MiddleName, "Middle Name", c.middleName});
+    options.push_back({ClientField::LastName, "Last Name", c.lastName});
+    options.push_back({ClientField::Gender, "Gender", c.gender});
+    options.push_back({ClientField::Age, "Age", std::to_string(c.age) + " years"});
+    options.push_back({ClientField::DateOfBirth, "Date of Birth", c.dateOfBirth});
+    options.push_back({ClientField::IdNumber, "ID Number", c.idNumber});
+    options.push_back({ClientField::MaritalStatus, "Marital Status", c.maritalStatus});
+    if (c.maritalStatus == "Married") {
+        options.push_back({ClientField::SpouseFirstName, "Spouse First Name", c.spouseFirstName});
+        options.push_back({ClientField::SpouseLastName, "Spouse Last Name", c.spouseLastName});
+        options.push_back({ClientField::SpousePhoneNumber, "Spouse Phone Number", c.spousePhoneNumber});
+    }
+    options.push_back({ClientField::Occupation, "Occupation", c.occupation});
+    options.push_back({ClientField::Nationality, "Nationality", c.nationality});
+    options.push_back({ClientField::PhoneNumber, "Phone Number", c.phoneNumber});
+    options.push_back({ClientField::EmailAddress, "Email Address", c.emailAddress});
+    options.push_back({ClientField::HouseNumber, "House Number", c.houseNumber});
+    options.push_back({ClientField::StreetName, "Street Name", c.streetName});
+    options.push_back({ClientField::Town, "Town", c.town});
+    options.push_back({ClientField::City, "City", c.city});
+    options.push_back({ClientField::PostalCode, "Postal Code", c.postalCode});
+    options.push_back({ClientField::Province, "Province", c.province});
+    options.push_back({ClientField::CardNumber, "cardNumber of Residence", c.cardNumber});
+    options.push_back({ClientField::AccountNumber, "accountNumber", c.accountNumber});
+    options.push_back({ClientField::CvvNumber, "Flight Date", c.cvvNumber});
+    options.push_back({ClientField::PinNumber, "Seat Class", c.pinNumber});
+    return options;
+}
+
+void editSingleField(Client& Client, ClientField field, bool& modified) {
+    switch (field) {
+        case ClientField::Title: {
+            std::cout << "Enter new Title (Mr/Ms/Dr etc.): ";
+            std::string title;
+            std::getline(std::cin, title);
+            title = capitaliseFirstLetter(title);
+            while (!isValidTitle(title)) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid title. Please enter valid title(Mr/Ms/Dr etc.)\n";
+                std::cout << "Title: ";
+                std::getline(std::cin, title);
+                title = capitaliseFirstLetter(title);
+            }
+            Client.title = title;
+            modified = true;
+            std::cout << "Title updated successfully.\n";
+            break;
+        }
+        case ClientField::FirstName: {
+            std::cout << "Enter new First name: ";
+            std::string firstName;
+            std::getline(std::cin, firstName);
+            firstName = capitaliseFirstLetter(firstName);
+            while (!isValidString(firstName) || firstName.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid first name. Please enter valid first name(Letters only)\n";
+                std::cout << "First name: ";
+                std::getline(std::cin, firstName);
+                firstName = capitaliseFirstLetter(firstName);
+            }
+            Client.firstName = firstName;
+            modified = true;
+            std::cout << "First name updated successfully.\n";
+            break;
+        }
+        case ClientField::MiddleName: {
+            std::cout << "Enter new Middle name (optional, press enter to leave blank): ";
+            std::string middleName;
+            std::getline(std::cin, middleName);
+            middleName = capitaliseFirstLetter(middleName);
+            while (!isValidString(middleName)) {
+                if (std::cin.eof() || middleName.empty()) {
+                    break;
+                }
+                std::cerr << "Invalid middle name. Please enter valid middle name(Letters only)\n";
+                std::cout << "Middle name (optional): ";
+                std::getline(std::cin, middleName);
+                middleName = capitaliseFirstLetter(middleName);
+            }
+            Client.middleName = middleName;
+            modified = true;
+            std::cout << "Middle name updated successfully.\n";
+            break;
+        }
+        case ClientField::LastName: {
+            std::cout << "Enter new Last name: ";
+            std::string lastName;
+            std::getline(std::cin, lastName);
+            lastName = capitaliseFirstLetter(lastName);
+            while (!isValidString(lastName) || lastName.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid last name. Please enter valid last name(Letters only)\n";
+                std::cout << "Last name: ";
+                std::getline(std::cin, lastName);
+                lastName = capitaliseFirstLetter(lastName);
+            }
+            Client.lastName = lastName;
+            modified = true;
+            std::cout << "Last name updated successfully.\n";
+            break;
+        }
+        case ClientField::Gender: {
+            std::cout << "Enter new Gender (Male/Female/Other): ";
+            std::string gender;
+            std::getline(std::cin, gender);
+            gender = capitaliseFirstLetter(gender);
+            while (!isValidGender(gender)) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid gender. Please enter Male, Female, or Other\n";
+                std::cout << "Gender: ";
+                std::getline(std::cin, gender);
+                gender = capitaliseFirstLetter(gender);
+            }
+            Client.gender = gender;
+            modified = true;
+            std::cout << "Gender updated successfully.\n";
+            break;
+        }
+        case ClientField::Age: {
+            std::cout << "Enter new Age: ";
+            int age;
+            std::cin >> age;
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            while (std::cin.fail() || !isValidAge(age)) {
+                if (std::cin.eof()) return;
+                std::cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                std::cerr << "Invalid age. Please enter a valid age(Digits only)\n";
+                std::cout << "Age: ";
+                std::cin >> age;
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            }
+            Client.age = age;
+            modified = true;
+            std::cout << "Age updated successfully.\n";
+            break;
+        }
+        case ClientField::DateOfBirth: {
+            std::cout << "Enter new Date of Birth (dd/mm/yyyy): ";
+            std::string dateOfBirth;
+            std::getline(std::cin, dateOfBirth);
+            while (!isValidDateOfBirth(dateOfBirth)) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid date of birth. Please enter in DD/MM/YYYY format\n";
+                std::cout << "Date of Birth: ";
+                std::getline(std::cin, dateOfBirth);
+            }
+            Client.dateOfBirth = dateOfBirth;
+            modified = true;
+            std::cout << "Date of Birth updated successfully.\n";
+            break;
+        }
+        case ClientField::IdNumber: {
+            std::cout << "Enter new ID Number (13 digits): ";
+            std::string newId;
+            std::getline(std::cin, newId);
+            while (!isValidIdNumber(newId)) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid ID Number. Please enter a 13-digit number\n";
+                std::cout << "ID Number: ";
+                std::getline(std::cin, newId);
+            }
+            Client.idNumber = newId;
+            modified = true;
+            std::cout << "ID Number updated successfully.\n";
+            break;
+        }
+        case ClientField::MaritalStatus: {
+            std::cout << "Enter new Marital Status (Single/Married/Divorced/Widowed/Separated): ";
+            std::string maritalStatus;
+            std::getline(std::cin, maritalStatus);
+            maritalStatus = capitaliseFirstLetter(maritalStatus);
+            while (!isValidMaritalStatus(maritalStatus)) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid marital status. Please enter Single, Married, Divorced, Widowed, or Separated\n";
+                std::cout << "Marital Status: ";
+                std::getline(std::cin, maritalStatus);
+                maritalStatus = capitaliseFirstLetter(maritalStatus);
+            }
+            Client.maritalStatus = maritalStatus;
+            if (maritalStatus == "Married") {
+                std::cout << "Spouse First Name: ";
+                std::string sFirst;
+                std::getline(std::cin, sFirst);
+                sFirst = capitaliseFirstLetter(sFirst);
+                while (!isValidString(sFirst) || sFirst.empty()) {
+                    if (std::cin.eof()) return;
+                    std::cerr << "Invalid spouse first name. Please enter valid first name(Letters only)\n";
+                    std::cout << "Spouse First Name: ";
+                    std::getline(std::cin, sFirst);
+                    sFirst = capitaliseFirstLetter(sFirst);
+                }
+                Client.spouseFirstName = sFirst;
+
+                std::cout << "Spouse Last Name: ";
+                std::string sLast;
+                std::getline(std::cin, sLast);
+                sLast = capitaliseFirstLetter(sLast);
+                while (!isValidString(sLast) || sLast.empty()) {
+                    if (std::cin.eof()) return;
+                    std::cerr << "Invalid spouse last name. Please enter valid last name(Letters only)\n";
+                    std::cout << "Spouse Last Name: ";
+                    std::getline(std::cin, sLast);
+                    sLast = capitaliseFirstLetter(sLast);
+                }
+                Client.spouseLastName = sLast;
+
+                std::cout << "Spouse Phone Number (optional): ";
+                std::string sPhone;
+                std::getline(std::cin, sPhone);
+                while (!isValidPhoneNumber(sPhone)) {
+                    if (std::cin.eof() || sPhone.empty()) {
+                        break;
+                    }
+                    std::cerr << "Invalid spouse phone number. Please enter valid phone number(10 Digits only) or leave blank\n";
+                    std::cout << "Spouse Phone Number: ";
+                    std::getline(std::cin, sPhone);
+                }
+                Client.spousePhoneNumber = sPhone;
+            } else {
+                Client.spouseFirstName.clear();
+                Client.spouseLastName.clear();
+                Client.spousePhoneNumber.clear();
+            }
+            modified = true;
+            std::cout << "Marital Status updated successfully.\n";
+            break;
+        }
+        case ClientField::SpouseFirstName: {
+            std::cout << "Enter new Spouse First Name: ";
+            std::string sFirst;
+            std::getline(std::cin, sFirst);
+            sFirst = capitaliseFirstLetter(sFirst);
+            while (!isValidString(sFirst) || sFirst.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid spouse first name. Please enter valid first name(Letters only)\n";
+                std::cout << "Spouse First Name: ";
+                std::getline(std::cin, sFirst);
+                sFirst = capitaliseFirstLetter(sFirst);
+            }
+            Client.spouseFirstName = sFirst;
+            modified = true;
+            std::cout << "Spouse First Name updated successfully.\n";
+            break;
+        }
+        case ClientField::SpouseLastName: {
+            std::cout << "Enter new Spouse Last Name: ";
+            std::string sLast;
+            std::getline(std::cin, sLast);
+            sLast = capitaliseFirstLetter(sLast);
+            while (!isValidString(sLast) || sLast.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid spouse last name. Please enter valid last name(Letters only)\n";
+                std::cout << "Spouse Last Name: ";
+                std::getline(std::cin, sLast);
+                sLast = capitaliseFirstLetter(sLast);
+            }
+            Client.spouseLastName = sLast;
+            modified = true;
+            std::cout << "Spouse Last Name updated successfully.\n";
+            break;
+        }
+        case ClientField::SpousePhoneNumber: {
+            std::cout << "Enter new Spouse Phone Number (optional, leave blank to omit): ";
+            std::string sPhone;
+            std::getline(std::cin, sPhone);
+            while (!isValidPhoneNumber(sPhone)) {
+                if (std::cin.eof() || sPhone.empty()) {
+                    break;
+                }
+                std::cerr << "Invalid spouse phone number. Please enter valid phone number(10 Digits only) or leave blank\n";
+                std::cout << "Spouse Phone Number: ";
+                std::getline(std::cin, sPhone);
+            }
+            Client.spousePhoneNumber = sPhone;
+            modified = true;
+            std::cout << "Spouse Phone Number updated successfully.\n";
+            break;
+        }
+        case ClientField::Occupation: {
+            std::cout << "Enter new Occupation (optional, leave blank to omit): ";
+            std::string occ;
+            std::getline(std::cin, occ);
+            occ = capitaliseFirstLetter(occ);
+            while (!isValidString(occ)) {
+                if (std::cin.eof() || occ.empty()) {
+                    break;
+                }
+                std::cerr << "Invalid occupation. Please enter valid occupation(Letters only) or leave blank.\n";
+                std::cout << "Occupation: ";
+                std::getline(std::cin, occ);
+                occ = capitaliseFirstLetter(occ);
+            }
+            Client.occupation = occ;
+            modified = true;
+            std::cout << "Occupation updated successfully.\n";
+            break;
+        }
+        case ClientField::Nationality: {
+            std::cout << "Enter new Nationality: ";
+            std::string nat;
+            std::getline(std::cin, nat);
+            nat = capitaliseFirstLetter(nat);
+            while (!isValidString(nat) || nat.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid nationality. Please enter valid nationality(Letters only)\n";
+                std::cout << "Nationality: ";
+                std::getline(std::cin, nat);
+                nat = capitaliseFirstLetter(nat);
+            }
+            Client.nationality = nat;
+            modified = true;
+            std::cout << "Nationality updated successfully.\n";
+            break;
+        }
+        case ClientField::PhoneNumber: {
+            std::cout << "Enter new Phone Number (optional, leave blank to omit): ";
+            std::string phone;
+            std::getline(std::cin, phone);
+            while (!isValidPhoneNumber(phone)) {
+                if (std::cin.eof() || phone.empty()) {
+                    break;
+                }
+                std::cerr << "Invalid phone number. Please enter valid phone number(10 Digits only) or leave blank\n";
+                std::cout << "Phone Number: ";
+                std::getline(std::cin, phone);
+            }
+            Client.phoneNumber = phone;
+            modified = true;
+            std::cout << "Phone Number updated successfully.\n";
+            break;
+        }
+        case ClientField::EmailAddress: {
+            std::cout << "Enter new Email Address (optional, leave blank to omit): ";
+            std::string email;
+            std::getline(std::cin, email);
+            while (!isValidEmailAddress(email)) {
+                if (std::cin.eof() || email.empty()) {
+                    break;
+                }
+                std::cerr << "Invalid email address. Please enter valid email address or leave blank\n";
+                std::cout << "Email Address: ";
+                std::getline(std::cin, email);
+            }
+            Client.emailAddress = email;
+            modified = true;
+            std::cout << "Email Address updated successfully.\n";
+            break;
+        }
+        case ClientField::HouseNumber: {
+            std::cout << "Enter new House Number: ";
+            std::string houseNum;
+            std::getline(std::cin, houseNum);
+            while (houseNum.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid house number. Please enter valid house number\n";
+                std::cout << "House Number: ";
+                std::getline(std::cin, houseNum);
+            }
+            Client.houseNumber = houseNum;
+            modified = true;
+            std::cout << "House Number updated successfully.\n";
+            break;
+        }
+        case ClientField::StreetName: {
+            std::cout << "Enter new Street Name: ";
+            std::string street;
+            std::getline(std::cin, street);
+            street = capitaliseFirstLetter(street);
+            while (street.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid street name. Please enter valid street name\n";
+                std::cout << "Street Name: ";
+                std::getline(std::cin, street);
+                street = capitaliseFirstLetter(street);
+            }
+            Client.streetName = street;
+            modified = true;
+            std::cout << "Street Name updated successfully.\n";
+            break;
+        }
+        case ClientField::Town: {
+            std::cout << "Enter new Town: ";
+            std::string town;
+            std::getline(std::cin, town);
+            town = capitaliseFirstLetter(town);
+            while (!isValidString(town) || town.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid town. Please enter valid town\n";
+                std::cout << "Town: ";
+                std::getline(std::cin, town);
+                town = capitaliseFirstLetter(town);
+            }
+            Client.town = town;
+            modified = true;
+            std::cout << "Town updated successfully.\n";
+            break;
+        }
+        case ClientField::City: {
+            std::cout << "Enter new City: ";
+            std::string city;
+            std::getline(std::cin, city);
+            city = capitaliseFirstLetter(city);
+            while (!isValidString(city) || city.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid city. Please enter valid city\n";
+                std::cout << "City: ";
+                std::getline(std::cin, city);
+                city = capitaliseFirstLetter(city);
+            }
+            Client.city = city;
+            modified = true;
+            std::cout << "City updated successfully.\n";
+            break;
+        }
+        case ClientField::PostalCode: {
+            std::cout << "Enter new Postal Code: ";
+            std::string postalCode;
+            std::getline(std::cin, postalCode);
+            while (!isValidPostalCode(postalCode)) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid postal code. Please enter valid postal code\n";
+                std::cout << "Postal Code: ";
+                std::getline(std::cin, postalCode);
+            }
+            Client.postalCode = postalCode;
+            modified = true;
+            std::cout << "Postal Code updated successfully.\n";
+            break;
+        }
+        case ClientField::Province: {
+            std::cout << "Enter new Province: ";
+            std::string prov;
+            std::getline(std::cin, prov);
+            prov = capitaliseFirstLetter(prov);
+            while (!isValidProvince(prov)) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid province. Please enter valid province\n";
+                std::cout << "Province: ";
+                std::getline(std::cin, prov);
+                prov = capitaliseFirstLetter(prov);
+            }
+            Client.province = prov;
+            modified = true;
+            std::cout << "Province updated successfully.\n";
+            break;
+        }
+        case ClientField::CardNumber: {
+            std::cout << "Enter new Card Number: ";
+            std::string cardNumber;
+            std::getline(std::cin, cardNumber);
+            cardNumber = capitaliseFirstLetter(cardNumber);
+            while (!isValidString(cardNumber) || cardNumber.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid Card Number. Please enter valid Card Number\n";
+                std::cout << "Card Number of Residence: ";
+                std::getline(std::cin, cardNumber);
+                cardNumber = capitaliseFirstLetter(cardNumber);
+            }
+            Client.cardNumber = cardNumber;
+            modified = true;
+            std::cout << "Card Number updated successfully.\n";
+            break;
+        }
+        case ClientField::AccountNumber: {
+            std::cout << "Enter new Account Number: ";
+            std::string accountNumber;
+            std::getline(std::cin, accountNumber);
+            accountNumber = capitaliseFirstLetter(accountNumber);
+            while (!isValidString(accountNumber) || accountNumber.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid accountNumber. Please enter valid Account Number\n";
+                std::cout << "Account Number: ";
+                std::getline(std::cin, accountNumber);
+                accountNumber = capitaliseFirstLetter(accountNumber);
+            }
+            Client.accountNumber = accountNumber;
+            modified = true;
+            std::cout << "Account Number updated successfully.\n";
+            break;
+        }
+        case ClientField::CvvNumber: {
+            std::cout << "Enter new Cvv Number: ";
+            std::string cvvNumber;
+            std::getline(std::cin, cvvNumber);
+            while (!isValidString(cvvNumber)) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid Cvv Number. Please enter in valid Cvv Number (3 digits)\n";
+                std::cout << "Cvv Number: ";
+                std::getline(std::cin, cvvNumber);
+            }
+            Client.cvvNumber = cvvNumber;
+            modified = true;
+            std::cout << "Cvv Number updated successfully.\n";
+            break;
+        }
+        case ClientField::PinNumber: {
+            std::cout << "Enter new Pin Number: ";
+            std::string pinNumber;
+            std::getline(std::cin, pinNumber);
+            while (pinNumber.empty()) {
+                if (std::cin.eof()) return;
+                std::cerr << "Invalid Pin Number. Please enter valid pin number.\n";
+                std::cout << "Pin Number: ";
+                std::getline(std::cin, pinNumber);
+            }
+            Client.pinNumber = pinNumber;
+            modified = true;
+            std::cout << "Pin Number updated successfully.\n";
+            break;
+        }
+    }
+}
+
+// Function to edit Client details
+void editDetails() {
+    std::cout << "Editing Client details...\n";
+    std::cout << "Enter the ID number to search for (13 digits): ";
+    std::string idNumber;
+    std::getline(std::cin, idNumber);
+    while (!isValidIdNumber(idNumber)) {
+        if (std::cin.eof()) return;
+        std::cerr << "Invalid input. Please enter a valid ID number\n";
+        std::cout << "Enter the ID number to search for (13 digits): ";
+        std::getline(std::cin, idNumber);
+    }
+
+    std::vector<std::vector<std::string>> records = readAllRecords("Clients.txt");
+    int targetIndex = findClientRecordIndex(records, idNumber);
+
+    if (targetIndex == -1) {
+        std::cerr << "Client not found.\n";
+        return;
+    }
+
+    Client Client = parseClient(records[targetIndex]);
+    bool modified = false;
+
+    while (true) {
+        std::cout << "\nClient details found:\n";
+        std::cout << "----------------------------------------\n";
+        std::vector<FieldOption> options = getFieldOptions(Client);
+        for (size_t i = 0; i < options.size(); ++i) {
+            std::cout << (i + 1) << ". " << options[i].label << ": " << options[i].currentValue << "\n";
+        }
+        std::cout << "----------------------------------------\n";
+        std::cout << "0. Save and exit\n";
+        std::cout << "Enter the line number you would like to edit (0 to save and exit): ";
+
+        int choice;
+        if (!(std::cin >> choice)) {
+            if (std::cin.eof()) {
+                return;
+            }
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cerr << "Invalid choice. Please enter a valid number.\n";
+            continue;
+        }
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        if (choice == 0) {
+            break;
+        }
+
+        if (choice < 1 || choice > static_cast<int>(options.size())) {
+            std::cerr << "Invalid choice. Please enter a number between 0 and " << options.size() << ".\n";
             continue;
         }
 
-        if (skipRecord) {
-            if (line == "-----------------------------------------") {
-                tempFile << line << "\n";
-                skipRecord = false;
-            }
-            continue;
+        ClientField selectedField = options[choice - 1].field;
+        editSingleField(Client, selectedField, modified);
+    }
+
+    if (modified) {
+        records[targetIndex] = formatClientRecord(Client);
+        if (!writeAllRecords("Clients.txt", records)) {
+            std::cerr << "Error opening file for writing\n";
+            return;
         }
-
-        tempFile << line << "\n";
+        std::cout << "Client details updated successfully.\n";
+    } else {
+        std::cout << "No changes made.\n";
     }
-
-    userFile.close();
-    tempFile.close();
-
-    if (!found) {
-        remove("temp.txt");
-        cout << "No client found with that ID number.\n";
-        return;
-    }
-
-    remove("users.txt");
-    rename("temp.txt", "users.txt");
-    cout << "Client details updated successfully.\n";
 }
 // Function to collect client details
 void collectClientDetails() {
-    cout << "Title: ";
-    string title;
-    getline(cin, title);
+    std::cout << "Title: ";
+    std::string title;
+    std::getline(std::cin, title);
     title = capitaliseFirstLetter(title);
     while (!isValidTitle(title)) {
-        cout << "Invalid title. Please enter a valid title (Mr, Ms, Miss, Mrs, Dr, Prof)\n";
-        cout << "Title: ";
-        getline(cin, title);
+        std::cout << "Invalid title. Please enter a valid title (Mr, Ms, Miss, Mrs, Dr, Prof)\n";
+        std::cout << "Title: ";
+        std::getline(std::cin, title);
         title = capitaliseFirstLetter(title);
     }
-    cout << "First Name: ";
-    string firstName;
-    getline(cin, firstName);
+    std::cout << "First Name: ";
+    std::string firstName;
+    std::getline(std::cin, firstName);
     firstName = capitaliseFirstLetter(firstName);
     while (!isValidString(firstName)) {
-        cout << "Invalid first name. Please enter a valid first name.\n";
-        cout << "First Name: ";
-        getline(cin, firstName);
+        std::cout << "Invalid first name. Please enter a valid first name.\n";
+        std::cout << "First Name: ";
+        std::getline(std::cin, firstName);
         firstName = capitaliseFirstLetter(firstName);
     }
-    cout << "Middle Name: ";
-    string middleName;
-    getline(cin, middleName);
+    std::cout << "Middle Name: ";
+    std::string middleName;
+    std::getline(std::cin, middleName);
     middleName = capitaliseFirstLetter(middleName);
     while (!isValidString(middleName)) {
         if (middleName.empty()) {
             break; // Allow empty middle name
         }
-        cout << "Invalid middle name. Please enter a valid middle name.\n";
-        cout << "Middle Name: ";
-        getline(cin, middleName);
+        std::cout << "Invalid middle name. Please enter a valid middle name.\n";
+        std::cout << "Middle Name: ";
+        std::getline(std::cin, middleName);
         middleName = capitaliseFirstLetter(middleName);
     }
-    cout << "Last Name: ";
-    string lastName;
-    getline(cin, lastName);
+    std::cout << "Last Name: ";
+    std::string lastName;
+    std::getline(std::cin, lastName);
     lastName = capitaliseFirstLetter(lastName);
     while (!isValidString(lastName)) {
-        cout << "Invalid last name. Please enter a valid last name.\n";
-        cout << "Last Name: ";
-        getline(cin, lastName);
+        std::cout << "Invalid last name. Please enter a valid last name.\n";
+        std::cout << "Last Name: ";
+        std::getline(std::cin, lastName);
         lastName = capitaliseFirstLetter(lastName);
     }
-    cout << "Gender: ";
-    string gender;
-    getline(cin, gender);
+    std::cout << "Gender: ";
+    std::string gender;
+    std::getline(std::cin, gender);
     gender = capitaliseFirstLetter(gender);
     while (!isValidGender(gender)) {
-        cout << "Invalid gender. Please enter a valid gender (Male, Female, Other).\n";
-        cout << "Gender: ";
-        getline(cin, gender);
+        std::cout << "Invalid gender. Please enter a valid gender (Male, Female, Other).\n";
+        std::cout << "Gender: ";
+        std::getline(std::cin, gender);
         gender = capitaliseFirstLetter(gender);
     }
-    cout << "Age: ";
+    std::cout << "Age: ";
     int age;
-    cin >> age;
-    cin.ignore(std::numeric_limits<streamsize>::max(), '\n');
+    std::cin >> age;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     while (!isValidAge(age)) {
-        cin.clear();
-        cin.ignore(std::numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid age. Please enter a valid age.\n";
-        cout << "Age: ";
-        cin >> age;
-        cin.ignore(std::numeric_limits<streamsize>::max(), '\n');
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid age. Please enter a valid age.\n";
+        std::cout << "Age: ";
+        std::cin >> age;
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
-    cout << "Date of Birth: ";
-    string dateOfBirth;
-    getline(cin, dateOfBirth);
+    std::cout << "Date of Birth: ";
+    std::string dateOfBirth;
+    std::getline(std::cin, dateOfBirth);
     while (!isValidDateOfBirth(dateOfBirth)) {
-        cout << "Invalid date of birth. Please enter a valid date of birth in the format dd/mm/yyyy.\n";
-        cout << "Date of Birth: ";
-        getline(cin, dateOfBirth);
+        std::cout << "Invalid date of birth. Please enter a valid date of birth in the format dd/mm/yyyy.\n";
+        std::cout << "Date of Birth: ";
+        std::getline(std::cin, dateOfBirth);
     }
-    cout << "ID Number: ";
-    string idNumber;
-    getline(cin, idNumber);
+    std::cout << "ID Number: ";
+    std::string idNumber;
+    std::getline(std::cin, idNumber);
     while (!isValidIdNumber(idNumber)) {
-        cout << "Invalid ID number. Please enter a valid ID number.\n";
-        cout << "ID Number: ";
-        getline(cin, idNumber);
+        std::cout << "Invalid ID number. Please enter a valid ID number.\n";
+        std::cout << "ID Number: ";
+        std::getline(std::cin, idNumber);
     }
-    cout << "Phone Number: ";
-    string phoneNumber;
-    getline(cin, phoneNumber);
+    std::cout << "Phone Number: ";
+    std::string phoneNumber;
+    std::getline(std::cin, phoneNumber);
     while (!isValidPhoneNumber(phoneNumber)) {
     if (phoneNumber.empty()){
 	break; //Allow empty phone number
 	}
-        cout << "Invalid phone number. Please enter a valid phone number.\n";
-        cout << "Phone Number: ";
-        getline(cin, phoneNumber);
+        std::cout << "Invalid phone number. Please enter a valid phone number.\n";
+        std::cout << "Phone Number: ";
+        std::getline(std::cin, phoneNumber);
     }
-    cout << "Email Address: ";
-    string emailAddress;
-    getline(cin, emailAddress);
+    std::cout << "Email Address: ";
+    std::string emailAddress;
+    std::getline(std::cin, emailAddress);
     while (!isValidEmailAddress(emailAddress)) { 
     if (emailAddress.empty()){
         break; // Allow empty email address
         }
-        cout << "Invalid email address. Please enter a valid email address.\n";
-        cout << "Email Address: ";
-        getline(cin, emailAddress);
+        std::cout << "Invalid email address. Please enter a valid email address.\n";
+        std::cout << "Email Address: ";
+        std::getline(std::cin, emailAddress);
     }
-    string spouseFirstName;
-    string spouseLastName;
-    string spousePhoneNumber;
-    cout << "Marital Status: ";
-    string maritalStatus;
-    getline(cin, maritalStatus);
+    std::string spouseFirstName;
+    std::string spouseLastName;
+    std::string spousePhoneNumber;
+    std::cout << "Marital Status: ";
+    std::string maritalStatus;
+    std::getline(std::cin, maritalStatus);
     maritalStatus = capitaliseFirstLetter(maritalStatus);
     while (!isValidMaritalStatus(maritalStatus)) {
-        cout << "Invalid marital status. Please enter a valid marital status (Single, Married, Divorced, Widowed).\n";
-        cout << "Marital Status: ";
-        getline(cin, maritalStatus);
+        std::cout << "Invalid marital status. Please enter a valid marital status (Single, Married, Divorced, Widowed).\n";
+        std::cout << "Marital Status: ";
+        std::getline(std::cin, maritalStatus);
         maritalStatus = capitaliseFirstLetter(maritalStatus);
     }
     if (maritalStatus == "Married") {
-        cout << "Spouse First Name: ";
-        string spouseFirstName;
-        getline(cin, spouseFirstName);
+        std::cout << "Spouse First Name: ";
+        std::string spouseFirstName;
+        std::getline(std::cin, spouseFirstName);
         spouseFirstName = capitaliseFirstLetter(spouseFirstName);
         while (!isValidString(spouseFirstName)) {
-            cout << "Invalid spouse first name. Please enter a valid spouse first name.\n";
-            cout << "Spouse First Name: ";
-            getline(cin, spouseFirstName);
+            std::cout << "Invalid spouse first name. Please enter a valid spouse first name.\n";
+            std::cout << "Spouse First Name: ";
+            std::getline(std::cin, spouseFirstName);
             spouseFirstName = capitaliseFirstLetter(spouseFirstName);
         }
-        cout << "Spouse Last Name: ";
-        string spouseLastName;
-        getline(cin, spouseLastName);
+        std::cout << "Spouse Last Name: ";
+        std::string spouseLastName;
+        std::getline(std::cin, spouseLastName);
         spouseLastName = capitaliseFirstLetter(spouseLastName);
         while (!isValidString(spouseLastName)) {
-            cout << "Invalid spouse last name. Please enter a valid spouse last name.\n";
-            cout << "Spouse Last Name: ";
-            getline(cin, spouseLastName);
+            std::cout << "Invalid spouse last name. Please enter a valid spouse last name.\n";
+            std::cout << "Spouse Last Name: ";
+            std::getline(std::cin, spouseLastName);
             spouseLastName = capitaliseFirstLetter(spouseLastName);
         }
-        cout << "Spouse Phone Number: ";
-        string spousePhoneNumber;
-        getline(cin, spousePhoneNumber);
+        std::cout << "Spouse Phone Number: ";
+        std::string spousePhoneNumber;
+        std::getline(std::cin, spousePhoneNumber);
         spousePhoneNumber = capitaliseFirstLetter(spousePhoneNumber);
         while (!isValidPhoneNumber(spousePhoneNumber)) {
-            cout << "Invalid spouse phone number. Please enter a valid spouse phone number.\n";
-            cout << "Spouse Phone Number: ";
-            getline(cin, spousePhoneNumber);
+            std::cout << "Invalid spouse phone number. Please enter a valid spouse phone number.\n";
+            std::cout << "Spouse Phone Number: ";
+            std::getline(std::cin, spousePhoneNumber);
             spousePhoneNumber = capitaliseFirstLetter(spousePhoneNumber);
         }
     }
-    cout << "Occupation: ";
-    string occupation;
-    getline(cin, occupation);
+    std::cout << "Occupation: ";
+    std::string occupation;
+    std::getline(std::cin, occupation);
     occupation = capitaliseFirstLetter(occupation);
     while (!isValidString(occupation)) {
-        cout << "Invalid occupation. Please enter a valid occupation.\n";
-        cout << "Occupation: ";
-        getline(cin, occupation);
+        std::cout << "Invalid occupation. Please enter a valid occupation.\n";
+        std::cout << "Occupation: ";
+        std::getline(std::cin, occupation);
         occupation = capitaliseFirstLetter(occupation);
     }
-    cout << "Nationality: ";
-    string nationality;
-    getline(cin, nationality);
+    std::cout << "Nationality: ";
+    std::string nationality;
+    std::getline(std::cin, nationality);
     nationality = capitaliseFirstLetter(nationality);
     while (!isValidString(nationality)) {
-        cout << "Invalid nationality. Please enter a valid nationality.\n";
-        cout << "Nationality: ";
-        getline(cin, nationality);
+        std::cout << "Invalid nationality. Please enter a valid nationality.\n";
+        std::cout << "Nationality: ";
+        std::getline(std::cin, nationality);
         nationality = capitaliseFirstLetter(nationality);
     }
-    cout << "House Number: ";
-    string houseNumber;
-    getline(cin, houseNumber);
+    std::cout << "House Number: ";
+    std::string houseNumber;
+    std::getline(std::cin, houseNumber);
     houseNumber = capitaliseFirstLetter(houseNumber);
     while (houseNumber.empty()) {
-        cout << "Invalid house number. Please enter a valid house number.\n";
-        cout << "House Number: ";
-        getline(cin, houseNumber);
+        std::cout << "Invalid house number. Please enter a valid house number.\n";
+        std::cout << "House Number: ";
+        std::getline(std::cin, houseNumber);
         houseNumber = capitaliseFirstLetter(houseNumber);
     }
-    cout << "Street Name: ";
-    string streetName;
-    getline(cin, streetName);
+    std::cout << "Street Name: ";
+    std::string streetName;
+    std::getline(std::cin, streetName);
     streetName = capitaliseFirstLetter(streetName);
     while (streetName.empty()) {
-        cout << "Invalid street name. Please enter a valid street name.\n";
-        cout << "Street Name: ";
-        getline(cin, streetName);
+        std::cout << "Invalid street name. Please enter a valid street name.\n";
+        std::cout << "Street Name: ";
+        std::getline(std::cin, streetName);
         streetName = capitaliseFirstLetter(streetName);
     }
-    cout << "Town: ";
-    string town;
-    getline(cin, town);
+    std::cout << "Town: ";
+    std::string town;
+    std::getline(std::cin, town);
     town = capitaliseFirstLetter(town);
     while (!isValidString(town)) {
-        cerr << "Invalid town. Please enter a valid town.\n";
-        cout << "Town: ";
-        getline(cin, town);
+        std::cerr << "Invalid town. Please enter a valid town.\n";
+        std::cout << "Town: ";
+        std::getline(std::cin, town);
         town = capitaliseFirstLetter(town);
     }
-    cout << "City: ";
-    string city;
-    getline(cin, city);
+    std::cout << "City: ";
+    std::string city;
+    std::getline(std::cin, city);
     city = capitaliseFirstLetter(city);
     while (!isValidString(city)) {
-        cout << "Invalid city. Please enter a valid city.\n";
-        cout << "City: ";
-        getline(cin, city);
+        std::cout << "Invalid city. Please enter a valid city.\n";
+        std::cout << "City: ";
+        std::getline(std::cin, city);
         city = capitaliseFirstLetter(city);
     }
-    cout << "Postal Code: ";
-    string postalCode;
-    getline(cin, postalCode);
+    std::cout << "Postal Code: ";
+    std::string postalCode;
+    std::getline(std::cin, postalCode);
     postalCode = capitaliseFirstLetter(postalCode);
     while (!isValidPostalCode(postalCode)) {
-        cout << "Invalid postal code. Please enter a valid postal code.\n";
-        cout << "Postal Code: ";
-        getline(cin, postalCode);
+        std::cout << "Invalid postal code. Please enter a valid postal code.\n";
+        std::cout << "Postal Code: ";
+        std::getline(std::cin, postalCode);
         postalCode = capitaliseFirstLetter(postalCode);
     }
-    cout << "Province: ";
-    string province;
-    getline(cin, province);
+    std::cout << "Province: ";
+    std::string province;
+    std::getline(std::cin, province);
     province = capitaliseFirstLetter(province);
     while (!isValidProvince(province)) {
-        cout << "Invalid province. Please enter a valid province.\n";
-        cout << "Province: ";
-        getline(cin, province);
+        std::cout << "Invalid province. Please enter a valid province.\n";
+        std::cout << "Province: ";
+        std::getline(std::cin, province);
         province = capitaliseFirstLetter(province);
+    }
+    std::cout << "Card Number: ";
+    std::string cardNumber;
+    std::getline(std::cin, cardNumber);
+    while (!isValidString(cardNumber)) {
+        std::cout << "Invalid card number. Please enter a valid card number.\n";
+        std::cout << "Card Number: ";
+        std::getline(std::cin, cardNumber);
+    }
+    std::cout << "Account Number: ";
+    std::string accountNumber;
+    std::getline(std::cin, accountNumber);
+    while (!isValidString(accountNumber)) {
+        std::cout << "Invalid account number. Please enter a valid account number.\n";
+        std::cout << "Account Number: ";
+        std::getline(std::cin, accountNumber);
+    }
+    std::cout << "CVV Number: ";
+    std::string cvvNumber;
+    std::getline(std::cin, cvvNumber);
+    while (!isValidString(cvvNumber)) {
+        std::cout << "Invalid CVV number. Please enter a valid CVV number.\n";
+        std::cout << "CVV Number: ";
+        std::getline(std::cin, cvvNumber);
+    }
+    std::cout << "Pin Number: ";
+    std::string pinNumber;
+    std::getline(std::cin, pinNumber);
+    while (!isValidString(pinNumber)) {
+        std::cout << "Invalid pin number. Please enter a valid pin number.\n";
+        std::cout << "Pin Number: ";
+        std::getline(std::cin, pinNumber);
     }
         Client client{
         title,
@@ -830,66 +1295,66 @@ void collectClientDetails() {
         city,
         postalCode,
         province,
-        "",
-        "",
-        "",
-        ""
+        cardNumber,
+        accountNumber,
+        cvvNumber,  
+        pinNumber,
     };
     allocateCard(client);
     saveClientDetails(client);
-    cout << "Client details saved successfully.\n";
+    std::cout << "Client details saved successfully.\n";
 }
 
 // Function to open a savelite account
 void openSaveLiteAccount() {
-    cout << "SaveLite Account\n";
+    std::cout << "SaveLite Account\n";
     collectClientDetails();
 }
 // Function to open a savings account
 void openSavingsAccount() {
-    cout << "Savings Account\n";
+    std::cout << "Savings Account\n";
     collectClientDetails();
 }
 // Function to open a student account
 void openStudentAccount() {
-    cout << "Student Account\n";
+    std::cout << "Student Account\n";
     collectClientDetails();
 }
 // Function for student account
 void studentAccount() {
-    cout << "Student Account\n";
-    cout << "-----------------------------------------\n";
-    cout << "1. Deposit\n";
-    cout << "2. Withdraw\n";
-    cout << "3. Check Balance\n";
-    cout << "4. Open Student Account\n";
-    cout << "5. View Client Details\n";
-    cout << "6. Update Client Details\n";
-    cout << "7. Delete Client Details\n";
-    cout << "8. Search Database\n";
-    cout << "9. Show Accounts\n";
-    cout << "0. Back\n";
-    cout << "Please make a selection: ";
+    std::cout << "Student Account\n";
+    std::cout << "-----------------------------------------\n";
+    std::cout << "1. Deposit\n";
+    std::cout << "2. Withdraw\n";
+    std::cout << "3. Check Balance\n";
+    std::cout << "4. Open Student Account\n";
+    std::cout << "5. View Client Details\n";
+    std::cout << "6. Update Client Details\n";
+    std::cout << "7. Delete Client Details\n";
+    std::cout << "8. Search Database\n";
+    std::cout << "9. Show Accounts\n";
+    std::cout << "0. Back\n";
+    std::cout << "Please make a selection: ";
     int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 0 || choice > 9) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid input.\n";
-        cout << "1. Deposit\n";
-        cout << "2. Withdraw\n";
-        cout << "3. Check Balance\n";
-        cout << "4. Open Student Account\n";
-        cout << "5. View Client Details\n";
-        cout << "6. Update Client Details\n";
-        cout << "7. Delete Client Details\n";
-        cout << "8. Search Database\n";
-        cout << "9. Show Accounts\n";
-        cout << "0. Back\n";
-        cout << "Please make a selection: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    std::cin >> choice;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    while (std::cin.fail() || choice < 0 || choice > 9) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid input.\n";
+        std::cout << "1. Deposit\n";
+        std::cout << "2. Withdraw\n";
+        std::cout << "3. Check Balance\n";
+        std::cout << "4. Open Student Account\n";
+        std::cout << "5. View Client Details\n";
+        std::cout << "6. Update Client Details\n";
+        std::cout << "7. Delete Client Details\n";
+        std::cout << "8. Search Database\n";
+        std::cout << "9. Show Accounts\n";
+        std::cout << "0. Back\n";
+        std::cout << "Please make a selection: ";
+        std::cin >> choice;
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
     if (choice == 1) {
         //deposit();
@@ -902,7 +1367,7 @@ void studentAccount() {
     } else if (choice == 5) {
         //viewClientDetails();
     } else if (choice == 6) {
-        updateClientDetails();
+        editDetails();
     } else if (choice == 7) {
         //deleteClientDetails();
     } else if (choice == 8) {
@@ -915,39 +1380,39 @@ void studentAccount() {
 }
 // Function for SaveLite Account
 void saveLiteAccount() {
-    cout << "SaveLite Account\n";
-    cout << "-----------------------------------------\n";
-    cout << "1. Deposit\n";
-    cout << "2. Withdraw\n";
-    cout << "3. Check Balance\n";
-    cout << "4. Open SaveLite Account\n";
-    cout << "5. View Client Details\n";
-    cout << "6. Update Client Details\n";
-    cout << "7. Delete Client Details\n";
-    cout << "8. Search Database\n";
-    cout << "9. Show Accounts\n";
-    cout << "0. Back\n";
-    cout << "Please make a selection: ";
+    std::cout << "SaveLite Account\n";
+    std::cout << "-----------------------------------------\n";
+    std::cout << "1. Deposit\n";
+    std::cout << "2. Withdraw\n";
+    std::cout << "3. Check Balance\n";
+    std::cout << "4. Open SaveLite Account\n";
+    std::cout << "5. View Client Details\n";
+    std::cout << "6. Update Client Details\n";
+    std::cout << "7. Delete Client Details\n";
+    std::cout << "8. Search Database\n";
+    std::cout << "9. Show Accounts\n";
+    std::cout << "0. Back\n";
+    std::cout << "Please make a selection: ";
     int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 0 || choice > 9) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid input.\n";
-        cout << "1. Deposit\n";
-        cout << "2. Withdraw\n";
-        cout << "3. Check Balance\n";
-        cout << "4. Open SaveLite Account\n";
-        cout << "5. View Client Details\n";
-        cout << "6. Update Client Details\n";
-        cout << "7. Delete Client Details\n";
-        cout << "8. Search Database\n";
-        cout << "9. Show Accounts\n";
-        cout << "0. Back\n";
-        cout << "Please make a selection: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    std::cin >> choice;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    while (std::cin.fail() || choice < 0 || choice > 9) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid input.\n";
+        std::cout << "1. Deposit\n";
+        std::cout << "2. Withdraw\n";
+        std::cout << "3. Check Balance\n";
+        std::cout << "4. Open SaveLite Account\n";
+        std::cout << "5. View Client Details\n";
+        std::cout << "6. Update Client Details\n";
+        std::cout << "7. Delete Client Details\n";
+        std::cout << "8. Search Database\n";
+        std::cout << "9. Show Accounts\n";
+        std::cout << "0. Back\n";
+        std::cout << "Please make a selection: ";
+        std::cin >> choice;
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
     if (choice == 1) {
         
@@ -961,7 +1426,7 @@ void saveLiteAccount() {
     } else if (choice == 5) {
         //viewClientDetails(client);
     } else if (choice == 6) {
-        updateClientDetails();
+        editDetails();
     } else if (choice == 7) {
         //deleteClientDetails(client);
     } else if (choice == 8) {
@@ -974,39 +1439,39 @@ void saveLiteAccount() {
 }
 // Function for Savings Account
 void savingsAccount() {
-    cout << "Savings Account\n";
-    cout << "-----------------------------------------\n";
-    cout << "1. Deposit\n";
-    cout << "2. Withdraw\n";
-    cout << "3. Check Balance\n";
-    cout << "4. Open Savings Account\n";
-    cout << "5. View Client Details\n";
-    cout << "6. Update Client Details\n";
-    cout << "7. Delete Client Details\n";
-    cout << "8. Search Database\n";
-    cout << "9. Show Accounts\n";
-    cout << "0. Back\n";
-    cout << "Please make a selection: ";
+    std::cout << "Savings Account\n";
+    std::cout << "-----------------------------------------\n";
+    std::cout << "1. Deposit\n";
+    std::cout << "2. Withdraw\n";
+    std::cout << "3. Check Balance\n";
+    std::cout << "4. Open Savings Account\n";
+    std::cout << "5. View Client Details\n";
+    std::cout << "6. Update Client Details\n";
+    std::cout << "7. Delete Client Details\n";
+    std::cout << "8. Search Database\n";
+    std::cout << "9. Show Accounts\n";
+    std::cout << "0. Back\n";
+    std::cout << "Please make a selection: ";
     int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 0 || choice > 9) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid input.\n";
-        cout << "1. Deposit\n";
-        cout << "2. Withdraw\n";
-        cout << "3. Check Balance\n";
-        cout << "4. Open Savings Account\n";
-        cout << "5. View Client Details\n";
-        cout << "6. Update Client Details\n";
-        cout << "7. Delete Client Details\n";
-        cout << "8. Search Database\n";
-        cout << "9. Show Accounts\n";
-        cout << "0. Back\n";
-        cout << "Please make a selection: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    std::cin >> choice;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    while (std::cin.fail() || choice < 0 || choice > 9) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid input.\n";
+        std::cout << "1. Deposit\n";
+        std::cout << "2. Withdraw\n";
+        std::cout << "3. Check Balance\n";
+        std::cout << "4. Open Savings Account\n";
+        std::cout << "5. View Client Details\n";
+        std::cout << "6. Update Client Details\n";
+        std::cout << "7. Delete Client Details\n";
+        std::cout << "8. Search Database\n";
+        std::cout << "9. Show Accounts\n";
+        std::cout << "0. Back\n";
+        std::cout << "Please make a selection: ";
+        std::cin >> choice;
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
     if (choice == 1) {
         //deposit(client);
@@ -1019,7 +1484,7 @@ void savingsAccount() {
     } else if (choice == 5) {
         //viewClientDetails(client);
     } else if (choice == 6) {
-        updateClientDetails();
+        editDetails();
     } else if (choice == 7) {
         //deleteClientDetails(client);
     } else if (choice == 8) {
@@ -1032,25 +1497,25 @@ void savingsAccount() {
 }
 // Function for personal accounts
 void personalAccounts() {
-    cout << "1. Savings Account\n";
-    cout << "2. SaveLite Account\n";
-    cout << "3. Student Account\n";
-    cout << "0. Back\n";
-    cout << "Please make a selection: ";
+    std::cout << "1. Savings Account\n";
+    std::cout << "2. SaveLite Account\n";
+    std::cout << "3. Student Account\n";
+    std::cout << "0. Back\n";
+    std::cout << "Please make a selection: ";
     int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 0 || choice > 3) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid input.\n";
-        cout << "1. Savings Account\n";
-        cout << "2. SaveLite Account\n";
-        cout << "3. Student Account\n";
-        cout << "0. Back\n";
-        cout << "Please make a selection: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    std::cin >> choice;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    while (std::cin.fail() || choice < 0 || choice > 3) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid input.\n";
+        std::cout << "1. Savings Account\n";
+        std::cout << "2. SaveLite Account\n";
+        std::cout << "3. Student Account\n";
+        std::cout << "0. Back\n";
+        std::cout << "Please make a selection: ";
+        std::cin >> choice;
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
     if (choice == 1) {
         savingsAccount();
@@ -1064,32 +1529,32 @@ void personalAccounts() {
 }
 //Main function
 int main() {
-    cout << "Welcome to Manzini City Bank\n";
+    std::cout << "Welcome to Manzini City Bank\n";
     while (true) {
     createClientDatabaseFile();    
-    cout << "1. Personal Accounts\n";
-    cout << "2. Business Accounts\n";
-    cout << "3. Personal Loans\n";
-    cout << "4. Business Loans\n";
-    cout << "5. Investments\n";
-    cout << "0. Exit\n";
-    cout << "Please make a selection: ";
+    std::cout << "1. Personal Accounts\n";
+    std::cout << "2. Business Accounts\n";
+    std::cout << "3. Personal Loans\n";
+    std::cout << "4. Business Loans\n";
+    std::cout << "5. Investments\n";
+    std::cout << "0. Exit\n";
+    std::cout << "Please make a selection: ";
     int choice;
-    cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    while (cin.fail() || choice < 0 || choice > 5) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid input.\n";
-        cout << "1. Personal Accounts\n";
-        cout << "2. Business Accounts\n";
-        cout << "3. Personal Loans\n";
-        cout << "4. Business Loans\n";
-        cout << "5. Investments\n";
-        cout << "0. Exit\n";
-        cout << "Please make a selection: ";
-        cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    std::cin >> choice;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    while (std::cin.fail() || choice < 0 || choice > 5) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid input.\n";
+        std::cout << "1. Personal Accounts\n";
+        std::cout << "2. Business Accounts\n";
+        std::cout << "3. Personal Loans\n";
+        std::cout << "4. Business Loans\n";
+        std::cout << "5. Investments\n";
+        std::cout << "0. Exit\n";
+        std::cout << "Please make a selection: ";
+        std::cin >> choice;
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
     if (choice == 1) {
         personalAccounts();
@@ -1102,10 +1567,9 @@ int main() {
     } else if (choice == 5) {
         //investments(client);
     } else if (choice == 0) {
-        cout << "Closing the program. Goodbye!\n";
+        std::cout << "Closing the program. Goodbye!\n";
         exit(0);
     }
-    
     }
     return 0;
 }
