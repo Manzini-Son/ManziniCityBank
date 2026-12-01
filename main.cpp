@@ -5,6 +5,7 @@
 #include <vector>
 #include <string>
 #include <limits>
+#include <random>
 
 
 class Client{
@@ -38,23 +39,31 @@ public:
 };
 // Prototype of functions
 void createClientDatabaseFile();
+void createTransactionDatabaseFile();
 void allocateCard(Client& client);
 void saveClientDetails(const Client& client);
-//void viewClientDetails(Client& client);
-void collectClientDetails();
+void viewClientDetails(Client& client);
+void viewClientDetailsWithAccountNumber(Client& client);
+void deleteClientDetailsWithIdNumber(Client& client);
+void deleteClientDetailsWithAccountNumber(Client& client);
+void viewTransactionHistory(const Client& client, const std::string& transactionType, double amount);
+void collectClientDetails(Client &client);
 void openSavingsAccount();
 void openSaveLiteAccount();
 void openStudentAccount();
 void studentAccount();
 void savingsAccount();
 void saveLiteAccount();
+std::string generateRandomCardNumber();
+std::string generateRandomAccountNumber();
+std::string generateRandomCvvNumber();
 void personalAccounts();
+void depositMoney(const Client& client, double amount);
+void saveTransaction(const Client& client, const std::string& transactionType, double amount);
 //void businessAccounts(Client& client);
 //void showAccounts();
-//void searchDatabase();
 void updateClientDetails();
 void allocateCard();
-//void deleteClientDetails(Client& client);
 // The first letter of a std::string is capitalised
 std::string capitaliseFirstLetter(const std::string& input) {
     if (input.empty()) {
@@ -75,10 +84,7 @@ std::string capitaliseFirstLetter(const std::string& input) {
 #define RESET "\x1b[0m"
 // Helper functions
 bool isValidTitle(const std::string& title) {
-    if (title != "Mr" && title != "Ms" && title != "Miss" && title != "Mrs" && title != "Dr" && title != "Prof") {
-        return false;
-    }
-    return true;
+    return (title == "Mr" || title == "Ms" || title == "Miss" || title == "Mrs" || title == "Dr" || title == "Prof");
 }
 bool isValidString(const std::string& input) {
     for (unsigned char c : input) {
@@ -89,13 +95,10 @@ bool isValidString(const std::string& input) {
     return true;
 }
 bool isValidGender(const std::string& gender) {
-    if (gender != "Male" && gender != "Female" && gender != "Other") {
-        return false;
-    }
-    return true;
+    return (gender == "Male" || gender == "Female" || gender == "Other");
 }
 bool isValidAge(int age) {
-    if (std::cin.fail() ||age < 0 || age > 150) {
+    if (std::cin.fail() || age < 0 || age > 150) {
         return false;
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -108,6 +111,12 @@ bool isValidDateOfBirth(const std::string& dateOfBirth) {
     }
     return true;
 }
+bool isValidAccountNumber(const std::string accountNumber) {
+    if (accountNumber.length() != 10 || accountNumber.find_first_not_of("0123456789") != std::string::npos) {
+        return false;
+    }
+    return true;
+}
 bool isValidIdNumber(const std::string& idNumber) {
     if (idNumber.length() != 13 || idNumber.find_first_not_of("0123456789") != std::string::npos) {
         return false;
@@ -115,10 +124,7 @@ bool isValidIdNumber(const std::string& idNumber) {
     return true;
 }
 bool isValidMaritalStatus(const std::string& maritalStatus) {
-    if (maritalStatus != "Single" && maritalStatus != "Married" && maritalStatus != "Divorced" && maritalStatus != "Widowed" && maritalStatus != "Separated") {
-        return false;
-    }
-    return true;
+    return (maritalStatus == "Single" || maritalStatus == "Married" || maritalStatus == "Divorced" || maritalStatus == "Widowed" || maritalStatus == "Separated");
 }
 bool isValidPhoneNumber(const std::string& phoneNumber) {
     if (phoneNumber.length() != 10 || phoneNumber[0] != '0' || phoneNumber.find_first_not_of("0123456789") != std::string::npos) {
@@ -133,31 +139,10 @@ bool isValidEmailAddress(const std::string& emailAddress) {
     return true;
 }
 bool isValidProvince(const std::string& province) {
-    if (province != "Eastern cape" && province != "Free state" && province != "Gauteng" && province != "Mpumalanga" && province != "Kwazulu-natal" && province != "Northern cape" && province != "North west" && province != "Western cape" && province != "Limpopo") {
-        return false;
-    }
-    return true;
+    return (province == "Eastern cape" || province == "Free state" || province == "Gauteng" || province == "Mpumalanga" || province == "Kwazulu-natal" || province == "Northern cape" || province == "North west" || province == "Western cape" || province == "Limpopo");
 }
 bool isValidPostalCode(const std::string& postalCode) {
     if (postalCode.length() != 4 || postalCode.find_first_not_of("0123456789") != std::string::npos) {
-        return false;
-    }
-    return true;
-}
-bool isValidCardNumber(const std::string& cardNumber) {
-    if (cardNumber.length() != 16 || cardNumber.find_first_not_of("0123456789") != std::string::npos) {
-        return false;
-    }
-    return true;
-}
-bool isValidAccountNumber(const std::string& accountNumber) {
-    if (accountNumber.length() != 10 || accountNumber.find_first_not_of("0123456789") != std::string::npos) {
-        return false;
-    }
-    return true;
-}
-bool isValidCVVNumber(const std::string& cvvNumber) {
-    if (cvvNumber.length() != 3 || cvvNumber.find_first_not_of("0123456789") != std::string::npos) {
         return false;
     }
     return true;
@@ -168,23 +153,221 @@ bool isValidPinNumber(const std::string& pinNumber) {
     }
     return true;
 }
+// Function to generate a random 16 digit card number 
+std::string generateRandomCardNumber() {
+    static std::random_device randomDevice;
+    static std::mt19937 generator(randomDevice());
+
+    std::uniform_int_distribution<int> firstDigitDistribution(1, 9);
+    std::uniform_int_distribution<int> digitDistribution(0, 9);
+
+    std::string cardNumber;
+    cardNumber.reserve(16);
+    cardNumber += static_cast<char>('0' + firstDigitDistribution(generator));
+    for (int i = 1; i < 16; ++i) {
+        cardNumber += static_cast<char>('0' + digitDistribution(generator));
+    }
+    return cardNumber;
+}
+//Function to generate a random 10 digit account number
+std::string generateRandomAccountNumber() {
+    static std::random_device randomDevice;
+    static std::mt19937 generator(randomDevice());
+
+    std::uniform_int_distribution<int> firstDigitDistribution(1, 9);
+    std::uniform_int_distribution<int> digitDistribution(0, 9);
+
+    std::string accountNumber;
+    accountNumber.reserve(10);
+    accountNumber += static_cast<char>('0' + firstDigitDistribution(generator));
+    for (int i = 1; i < 10; ++i) {
+        accountNumber += static_cast<char>('0' + digitDistribution(generator));
+    }
+    return accountNumber;
+} 
+// Function to generate a random 3 digit cvv number
+std::string generateRandomCvvNumber() {
+    static std::random_device randomDevice;
+    static std::mt19937 generator(randomDevice());
+
+    std::uniform_int_distribution<int> firstDigitDistribution(1, 9);
+    std::uniform_int_distribution<int> digitDistribution(0, 9);
+
+    std::string cvvNumber;
+    cvvNumber.reserve(3);
+    cvvNumber += static_cast<char>('0' + firstDigitDistribution(generator));
+    for (int i = 1; i < 3; ++i) {
+        cvvNumber += static_cast<char>('0' + digitDistribution(generator));
+    }
+    return cvvNumber;
+}
+// Function to delete a client's details with account number
+void deleteClientWithAccountNumber(Client &client, const std::string& accountNumber) {
+    std::ifstream inFile ("users.txt");
+    std::cout << "Checking for client's details...\n";
+    if (!inFile.good()) {
+        std::cerr << "Error opening file...\n";
+        return;
+    }
+    // Read the file and store records
+    std::vector<std::vector<std::string>> records;
+    std::vector<std::string> currentRecord;
+    std::string line;
+    while (std::getline(inFile, line)) {
+        currentRecord.emplace_back(line);
+        if (line == "----------------------------------------") {
+            records.emplace_back(currentRecord);
+            currentRecord.clear();
+        }
+    }
+    if (!currentRecord.empty()) {
+        records.emplace_back(currentRecord);
+    }
+    inFile.close();
+
+    bool found = false;
+    for (const auto& rec : records) {
+        for (const auto& l : rec) {
+            if (!accountNumber.empty() && (l == "Account Number: " + accountNumber || l.find("Account Number: " + accountNumber) != std::string::npos)) {
+                found = true;
+                break;
+            }
+        }
+        if (found) {
+            break;
+        }
+    }
+
+    if (found) {
+        std::ofstream outFile ("users.txt");
+        if (!outFile.good()) {
+            std::cerr << "Error opening file for writing.\n";
+            return;
+        }
+        for (const auto& rec : records) {
+            bool match = false;
+            for (const auto& l : rec) {
+                if (!accountNumber.empty() && (l == "Account Number: " + accountNumber || l.find("Account Number: " + accountNumber) != std::string::npos)) {
+                    match = true;
+                    break;
+                }
+            }
+            if (!match) {
+                for (const auto& l : rec) {
+                    outFile << l << "\n";
+                }
+            }
+        }
+        outFile.close();
+        std::cout << "Client details deleted successfully.\n";
+    } else {
+        std::cerr << "Client not found.\n";
+    }
+    client.accountNumber = accountNumber;
+}
+
+// Function to delete a client's details with ID Number
+void deleteClientDetailsWithIdNumber(Client &client) {
+    std::string idNumber;
+    std::string accountNumber;
+    std::cout << "Preparing to delete a client's details.\n";
+    std::cout << "Enter ID / Account Number of client.\n";
+    std::cout << "ID or Account Number: ";
+    std::getline(std::cin, idNumber);
+    if (idNumber.length() == 10) {
+        deleteClientWithAccountNumber(client, idNumber);
+        return;
+    }
+    while (!isValidIdNumber(idNumber)) {
+        std::cerr << "Invalid ID or Account Number. Please enter a valid 13 digit ID Number or a 10 digit account number.\n";
+        std::cout << "Enter ID / Account Number of client.\n";
+        std::getline(std::cin, idNumber);
+    }
+    std::ifstream inFile ("users.txt");
+    std::cout << "Checking for client's details...\n";
+    if (!inFile.good()) {
+        std::cerr << RED << "Error opening file...\n";
+        return;
+    }
+    // Read the file and store records
+    std::vector<std::vector<std::string>> records;
+    std::vector<std::string> currentRecord;
+    std::string line;
+    while (std::getline(inFile, line)) {
+        currentRecord.emplace_back(line);
+        if (line == "----------------------------------------") {
+            records.emplace_back(currentRecord);
+            currentRecord.clear();
+        }
+    }
+    if (!currentRecord.empty()) {
+        records.emplace_back(currentRecord);
+    }
+    inFile.close();
+
+    bool found = false;
+    for (const auto& rec : records) {
+        for (const auto& l : rec) {
+            if (!idNumber.empty() && (l == "ID Number: " + idNumber || l.find("ID Number: " + idNumber) != std::string::npos)) {
+                found = true;
+                break;
+            }
+        }
+        if (found) {
+            break;
+        }
+    }
+
+    if (found) {
+        std::ofstream outFile ("users.txt");
+        if (!outFile.good()) {
+            std::cerr << RED << "Error opening file for writing." << RESET << "\n";
+            return;
+        }
+        for (const auto& rec : records) {
+            bool match = false;
+            for (const auto& l : rec) {
+                if (!idNumber.empty() && (l == "ID Number: " + idNumber || l.find("ID Number: " + idNumber) != std::string::npos)) {
+                    match = true;
+                    break;
+                }
+            }
+            if (!match) {
+                for (const auto& l : rec) {
+                    outFile << l << "\n";
+                }
+            }
+        }
+        outFile.close();
+        std::cout << "Passenger details deleted successfully.\n";
+    } else {
+        std::cerr << "Passenger not found.\n";
+    }
+    client.idNumber = idNumber;
+}
 // Function to allocate a card to the client
 void allocateCard(Client& client) {
     std::cout << "Creating a card for the client...\n";
     // The client is allocated a unique 16 digit card number, a 10 digit account number and three digit CVV number. The client is also allocated a 5 digit pin number. The card is then printed to the console and saved to the database.
-    std::string cardNumber = "1234567890123456";
-    std::string accountNumber = "1234567890";
-    std::string cvvNumber = "123";
-    std::string pinNumber = "1234";
-    client.cardNumber = cardNumber;
-    client.accountNumber = accountNumber;
-    client.cvvNumber = cvvNumber;
-    client.pinNumber = pinNumber;
+    std::string firstName = client.firstName;
+    std::string lastName = client.lastName;
+    std::string idNumber = client.idNumber;
+    std::string cardNumber = generateRandomCardNumber();
+    std::string accountNumber = generateRandomAccountNumber();
+    std::string cvvNumber = generateRandomCvvNumber();
+    std::cout << "First Name: " << firstName << "\n";
+    std::cout << "Last Name: " << lastName << "\n";
+    std::cout << "ID Number: " << idNumber << "\n";
     std::cout << "Card Number: " << cardNumber << "\n";
     std::cout << "Account Number: " << accountNumber << "\n";
     std::cout << "CVV Number: " << cvvNumber << "\n";
-    std::cout << "Pin Number: " << pinNumber << "\n";
     std::cout << "Card created successfully.\n";
+    client.firstName = firstName;
+    client.lastName = lastName;
+    client.idNumber = idNumber;
+    client.cardNumber = cardNumber;
+    client.accountNumber = accountNumber;
+    client.cvvNumber = cvvNumber;
     std::cout << "-----------------------------------------\n";
     // The card is saved to the database
     std::ofstream cardFile("cards.txt", std::ios::app);
@@ -192,10 +375,12 @@ void allocateCard(Client& client) {
         std::cerr << "Error opening card file.\n";
         return;
     }
+    cardFile << "Client First Name: " << firstName << "\n";
+    cardFile << "Client Last Name: " << lastName << "\n";
+    cardFile << "Client ID Number: " << idNumber << "\n";
     cardFile << "Card Number: " << cardNumber << "\n";
     cardFile << "Account Number: " << accountNumber << "\n";
     cardFile << "CVV Number: " << cvvNumber << "\n";
-    cardFile << "Pin Number: " << pinNumber << "\n";
     cardFile.close();
 
 }
@@ -233,7 +418,6 @@ void saveClientDetails(const Client& client) {
     userFile << "Card Number: " << client.cardNumber << "\n";
     userFile << "Account Number: " << client.accountNumber << "\n";
     userFile << "CVV Number: " << client.cvvNumber << "\n";
-    userFile << "Pin Number: " << client.pinNumber << "\n";
     userFile << "-----------------------------------------\n";
     userFile.close();
 }
@@ -250,9 +434,167 @@ void createClientDatabaseFile() {
         outFile.close();
         std::cout << "Client database file created successfully.\n";
     } else {
-        std::cout << "Client database file found.\n";
+        //std::cout << "Client database file found.\n";
         file.close();
     }
+}
+// Function to create a transaction database file if it doesn't exist
+void createTransactionDatabaseFile() {
+    std::fstream file("transactions.txt", std::ios::in);
+    if (!file) {
+        std::cout << "Transaction database file not found. Creating new file.\n";
+        std::ofstream outFile("transactions.txt");
+        if (!outFile) {
+            std::cerr << "Error creating file.\n";
+            return;
+        }
+        outFile.close();
+        std::cout << "Transaction database file created successfully.\n";
+    } else {
+        //std::cout << "Transaction database file found.\n";
+        file.close();
+    }
+}
+// Function to view client details with account number
+void viewClientDetailsWithAccountNumber(Client& client, const std::string& accountNumber) {
+     client.accountNumber = accountNumber;
+    // Read file line by line
+    std::ifstream inFile("users.txt");
+    if (!inFile.good()) {
+        std::cerr << "Error, opening file.\n";
+        return;
+    }
+    std::string line;
+    std::vector<std::string> record;
+    bool found = false;
+    while (std::getline(inFile, line)) {
+        if (line == "----------------------------------------") {
+            // Check if the buffered record contains the ID number
+            bool hasId = false;
+            for (const auto& l : record) {
+                if (l.find("Account Number: " + accountNumber) != std::string::npos) {
+                    std::cout << "Client details found:\n";
+                    hasId = true;
+                    break;
+                }
+            }
+            // If found, print the record
+            if (hasId) {
+                for (const auto& l : record) {
+                    std::cout << l << "\n";
+                }
+                std::cout << "----------------------------------------\n";
+                found = true;
+                break;
+            }
+            record.clear();
+        } else {
+            record.emplace_back(line);
+        }
+    }   
+    inFile.close();
+
+    // In case the file doesn't end with a separator, also check the last buffered record
+    if (!found && !record.empty()) {
+        bool hasId = false;
+        for (const auto& l : record) {
+            if (l.find("Account Number: " + accountNumber) != std::string::npos) {
+                std::cout << "Client details found:\n";
+                hasId = true;
+                break;
+            }
+        }
+        if (hasId) {
+            for (const auto& l : record) {
+                std::cout << l << "\n";
+            }
+            std::cout << "----------------------------------------\n";
+            found = true;
+        }
+    }
+
+    if (!found) {
+        std::cerr << "Client not found.\n";
+        return;
+    }
+    client.accountNumber = accountNumber;
+}
+// Function to view details
+void viewClientDetails(Client& client) {
+    std::cout << "Enter client's ID / Account number: ";
+    std::string idNumber;
+    std::string accountNumber;
+    std::getline(std::cin, idNumber);
+    while (!isValidIdNumber(idNumber)) {
+        if (idNumber.length() == 10) {
+            viewClientDetailsWithAccountNumber(client, idNumber);
+            return;
+        }
+        std::cerr << "Invalid ID Number. Please enter a valid 13 digit ID or 10 digit Account Number.\n";
+        std::cout << "Enter client's ID / Account Number: ";
+        std::getline(std::cin, idNumber);
+
+    }
+    std::ifstream inFile ("users.txt");
+    if (!inFile.good()) {
+        std::cerr << "Error opening file\n";
+        return;
+    }
+    client.idNumber = idNumber;
+    // Read file line by line
+    std::string line;
+    std::vector<std::string> record;
+    bool found = false;
+    while (std::getline(inFile, line)) {
+        if (line == "----------------------------------------") {
+            // Check if the buffered record contains the ID number
+            bool hasId = false;
+            for (const auto& l : record) {
+                if (l.find("ID Number: " + idNumber) != std::string::npos) {
+                    std::cout << "Client details found:\n";
+                    hasId = true;
+                    break;
+                }
+            }
+            // If found, print the record
+            if (hasId) {
+                for (const auto& l : record) {
+                    std::cout << l << "\n";
+                }
+                std::cout << "----------------------------------------\n";
+                found = true;
+                break;
+            }
+            record.clear();
+        } else {
+            record.push_back(line);
+        }
+    }   
+    inFile.close();
+
+    // In case the file doesn't end with a separator, also check the last buffered record
+    if (    !found && !record.empty()) {
+            bool hasId = false;
+            for (const auto& l : record) {
+                if (l.find("ID Number: " + idNumber) != std::string::npos) {
+                    std::cout << "Client details found:\n";
+                    hasId = true;
+                    break;
+                }
+            }
+            if (hasId) {
+                for (const auto& l : record) {
+                    std::cout << l << "\n";
+                }
+                std::cout << "----------------------------------------\n";
+                found = true;
+            }
+        }
+
+        if (!found) {
+            std::cerr << "Client not found.\n";
+            return;
+        }
 }
 // Function to update client details in the database
 // Parse a Client record (list of lines) into a Client object
@@ -1011,7 +1353,7 @@ void editDetails() {
     }
 }
 // Function to collect client details
-void collectClientDetails() {
+void collectClientDetails(Client& client) {
     std::cout << "Title: ";
     std::string title;
     std::getline(std::cin, title);
@@ -1022,6 +1364,7 @@ void collectClientDetails() {
         std::getline(std::cin, title);
         title = capitaliseFirstLetter(title);
     }
+    client.title = title;
     std::cout << "First Name: ";
     std::string firstName;
     std::getline(std::cin, firstName);
@@ -1032,6 +1375,7 @@ void collectClientDetails() {
         std::getline(std::cin, firstName);
         firstName = capitaliseFirstLetter(firstName);
     }
+    client.firstName = firstName;
     std::cout << "Middle Name: ";
     std::string middleName;
     std::getline(std::cin, middleName);
@@ -1045,6 +1389,7 @@ void collectClientDetails() {
         std::getline(std::cin, middleName);
         middleName = capitaliseFirstLetter(middleName);
     }
+    client.middleName = middleName;
     std::cout << "Last Name: ";
     std::string lastName;
     std::getline(std::cin, lastName);
@@ -1055,6 +1400,7 @@ void collectClientDetails() {
         std::getline(std::cin, lastName);
         lastName = capitaliseFirstLetter(lastName);
     }
+    client.lastName = lastName;
     std::cout << "Gender: ";
     std::string gender;
     std::getline(std::cin, gender);
@@ -1065,6 +1411,7 @@ void collectClientDetails() {
         std::getline(std::cin, gender);
         gender = capitaliseFirstLetter(gender);
     }
+    client.gender = gender;
     std::cout << "Age: ";
     int age;
     std::cin >> age;
@@ -1077,6 +1424,7 @@ void collectClientDetails() {
         std::cin >> age;
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
+    client.age = age;
     std::cout << "Date of Birth: ";
     std::string dateOfBirth;
     std::getline(std::cin, dateOfBirth);
@@ -1085,6 +1433,7 @@ void collectClientDetails() {
         std::cout << "Date of Birth: ";
         std::getline(std::cin, dateOfBirth);
     }
+    client.dateOfBirth = dateOfBirth;
     std::cout << "ID Number: ";
     std::string idNumber;
     std::getline(std::cin, idNumber);
@@ -1093,6 +1442,7 @@ void collectClientDetails() {
         std::cout << "ID Number: ";
         std::getline(std::cin, idNumber);
     }
+    client.idNumber = idNumber;
     std::cout << "Phone Number: ";
     std::string phoneNumber;
     std::getline(std::cin, phoneNumber);
@@ -1104,6 +1454,7 @@ void collectClientDetails() {
         std::cout << "Phone Number: ";
         std::getline(std::cin, phoneNumber);
     }
+    client.phoneNumber = phoneNumber;
     std::cout << "Email Address: ";
     std::string emailAddress;
     std::getline(std::cin, emailAddress);
@@ -1115,6 +1466,7 @@ void collectClientDetails() {
         std::cout << "Email Address: ";
         std::getline(std::cin, emailAddress);
     }
+    client.emailAddress = emailAddress;
     std::string spouseFirstName;
     std::string spouseLastName;
     std::string spousePhoneNumber;
@@ -1139,6 +1491,7 @@ void collectClientDetails() {
             std::getline(std::cin, spouseFirstName);
             spouseFirstName = capitaliseFirstLetter(spouseFirstName);
         }
+        client.spouseFirstName = spouseFirstName;
         std::cout << "Spouse Last Name: ";
         std::string spouseLastName;
         std::getline(std::cin, spouseLastName);
@@ -1149,6 +1502,7 @@ void collectClientDetails() {
             std::getline(std::cin, spouseLastName);
             spouseLastName = capitaliseFirstLetter(spouseLastName);
         }
+        client.spouseLastName = spouseLastName;
         std::cout << "Spouse Phone Number: ";
         std::string spousePhoneNumber;
         std::getline(std::cin, spousePhoneNumber);
@@ -1159,7 +1513,9 @@ void collectClientDetails() {
             std::getline(std::cin, spousePhoneNumber);
             spousePhoneNumber = capitaliseFirstLetter(spousePhoneNumber);
         }
+        client.spousePhoneNumber = spousePhoneNumber;
     }
+    client.maritalStatus = maritalStatus;
     std::cout << "Occupation: ";
     std::string occupation;
     std::getline(std::cin, occupation);
@@ -1170,6 +1526,7 @@ void collectClientDetails() {
         std::getline(std::cin, occupation);
         occupation = capitaliseFirstLetter(occupation);
     }
+    client.occupation = occupation;
     std::cout << "Nationality: ";
     std::string nationality;
     std::getline(std::cin, nationality);
@@ -1180,6 +1537,7 @@ void collectClientDetails() {
         std::getline(std::cin, nationality);
         nationality = capitaliseFirstLetter(nationality);
     }
+    client.nationality = nationality;
     std::cout << "House Number: ";
     std::string houseNumber;
     std::getline(std::cin, houseNumber);
@@ -1190,6 +1548,7 @@ void collectClientDetails() {
         std::getline(std::cin, houseNumber);
         houseNumber = capitaliseFirstLetter(houseNumber);
     }
+    client.houseNumber = houseNumber;
     std::cout << "Street Name: ";
     std::string streetName;
     std::getline(std::cin, streetName);
@@ -1200,6 +1559,7 @@ void collectClientDetails() {
         std::getline(std::cin, streetName);
         streetName = capitaliseFirstLetter(streetName);
     }
+    client.streetName = streetName;
     std::cout << "Town: ";
     std::string town;
     std::getline(std::cin, town);
@@ -1210,6 +1570,7 @@ void collectClientDetails() {
         std::getline(std::cin, town);
         town = capitaliseFirstLetter(town);
     }
+    client.town = town;
     std::cout << "City: ";
     std::string city;
     std::getline(std::cin, city);
@@ -1220,6 +1581,7 @@ void collectClientDetails() {
         std::getline(std::cin, city);
         city = capitaliseFirstLetter(city);
     }
+    client.city = city;
     std::cout << "Postal Code: ";
     std::string postalCode;
     std::getline(std::cin, postalCode);
@@ -1230,6 +1592,7 @@ void collectClientDetails() {
         std::getline(std::cin, postalCode);
         postalCode = capitaliseFirstLetter(postalCode);
     }
+    client.postalCode = postalCode;
     std::cout << "Province: ";
     std::string province;
     std::getline(std::cin, province);
@@ -1240,66 +1603,7 @@ void collectClientDetails() {
         std::getline(std::cin, province);
         province = capitaliseFirstLetter(province);
     }
-    std::cout << "Card Number: ";
-    std::string cardNumber;
-    std::getline(std::cin, cardNumber);
-    while (!isValidString(cardNumber)) {
-        std::cout << "Invalid card number. Please enter a valid card number.\n";
-        std::cout << "Card Number: ";
-        std::getline(std::cin, cardNumber);
-    }
-    std::cout << "Account Number: ";
-    std::string accountNumber;
-    std::getline(std::cin, accountNumber);
-    while (!isValidString(accountNumber)) {
-        std::cout << "Invalid account number. Please enter a valid account number.\n";
-        std::cout << "Account Number: ";
-        std::getline(std::cin, accountNumber);
-    }
-    std::cout << "CVV Number: ";
-    std::string cvvNumber;
-    std::getline(std::cin, cvvNumber);
-    while (!isValidString(cvvNumber)) {
-        std::cout << "Invalid CVV number. Please enter a valid CVV number.\n";
-        std::cout << "CVV Number: ";
-        std::getline(std::cin, cvvNumber);
-    }
-    std::cout << "Pin Number: ";
-    std::string pinNumber;
-    std::getline(std::cin, pinNumber);
-    while (!isValidString(pinNumber)) {
-        std::cout << "Invalid pin number. Please enter a valid pin number.\n";
-        std::cout << "Pin Number: ";
-        std::getline(std::cin, pinNumber);
-    }
-        Client client{
-        title,
-        firstName,
-        middleName,
-        lastName,
-        gender,
-        age,
-        dateOfBirth,
-        idNumber,
-        phoneNumber,
-        emailAddress,
-        maritalStatus,
-        spouseFirstName,
-        spouseLastName,
-        spousePhoneNumber,
-        occupation,
-        nationality,
-        houseNumber,
-        streetName,
-        town,
-        city,
-        postalCode,
-        province,
-        cardNumber,
-        accountNumber,
-        cvvNumber,  
-        pinNumber,
-    };
+    client.province = province;
     allocateCard(client);
     saveClientDetails(client);
     std::cout << "Client details saved successfully.\n";
@@ -1308,17 +1612,20 @@ void collectClientDetails() {
 // Function to open a savelite account
 void openSaveLiteAccount() {
     std::cout << "SaveLite Account\n";
-    collectClientDetails();
+    Client client;
+    collectClientDetails(client);
 }
 // Function to open a savings account
 void openSavingsAccount() {
     std::cout << "Savings Account\n";
-    collectClientDetails();
+    Client client;
+    collectClientDetails(client);
 }
 // Function to open a student account
 void openStudentAccount() {
     std::cout << "Student Account\n";
-    collectClientDetails();
+    Client client;
+    collectClientDetails(client);
 }
 // Function for student account
 void studentAccount() {
@@ -1365,8 +1672,11 @@ void studentAccount() {
     } else if (choice == 4) {
         openStudentAccount();
     } else if (choice == 5) {
-        //viewClientDetails();
+        Client client;
+        viewClientDetails(client);
     } else if (choice == 6) {
+        Client client;
+        collectClientDetails(client);
         editDetails();
     } else if (choice == 7) {
         //deleteClientDetails();
@@ -1424,7 +1734,8 @@ void saveLiteAccount() {
     } else if (choice == 4) {
         openSaveLiteAccount();
     } else if (choice == 5) {
-        //viewClientDetails(client);
+        Client client;
+        viewClientDetails(client);
     } else if (choice == 6) {
         editDetails();
     } else if (choice == 7) {
@@ -1482,11 +1793,13 @@ void savingsAccount() {
     } else if (choice == 4) {
         openSavingsAccount();
     } else if (choice == 5) {
-        //viewClientDetails(client);
+        Client client;
+        viewClientDetails(client);
     } else if (choice == 6) {
         editDetails();
     } else if (choice == 7) {
-        //deleteClientDetails(client);
+        Client client;
+        deleteClientDetailsWithIdNumber(client);
     } else if (choice == 8) {
         //searchDatabase(client);
     } else if (choice == 9) {
@@ -1532,6 +1845,7 @@ int main() {
     std::cout << "Welcome to Manzini City Bank\n";
     while (true) {
     createClientDatabaseFile();    
+    createTransactionDatabaseFile();
     std::cout << "1. Personal Accounts\n";
     std::cout << "2. Business Accounts\n";
     std::cout << "3. Personal Loans\n";
